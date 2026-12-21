@@ -25,9 +25,9 @@ contains
        is_in, ie_in, js_in, je_in, ks_in, ke_in, l_tendency)
 
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Subroutine arguments
     integer, intent(in) :: il, iu ! upper and lower i levels
@@ -53,11 +53,11 @@ contains
 
     character(len=*), parameter :: RoutineName='MPHYS_INIT'
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
 !$OMP SINGLE
 
@@ -104,46 +104,46 @@ contains
     call gamma_initialize()
 !$OMP END SINGLE
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine mphys_init
 
   subroutine mphys_finalise()
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Local variables
     character(len=*), parameter :: RoutineName='MPHYS_FINALISE'
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
     call finalise_sedr()
     call finalise_micromain()
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
   end subroutine mphys_finalise
 
   subroutine initialise_lookup_tables()
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Local variables
     character(len=*), parameter :: RoutineName='INITIALISE_LOOKUP_TABLES'
 
-    integer(kind=vik) :: vnr_handle_3
+    type(timing_handle) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
     !------------------------------------------------------
     ! Look up tables... (These need to be extended)
@@ -157,25 +157,25 @@ contains
     allocate(mu_g_sed(nmu))
     call set_mu_lookup(sp1, sp2, sp3, mu_i_sed, mu_g_sed)
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_3)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
   end subroutine initialise_lookup_tables
 
   ! Check that the options that have been selected are consitent
   subroutine check_options()
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Local variables
     character(len=*), parameter :: RoutineName='CHECK_OPTIONS'
 
-    integer(kind=vik) :: vnr_handle_4
+    type(timing_handle) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
     if (.not. l_override_checks) then
       if (l_warm .and. l_process) then
@@ -266,7 +266,7 @@ contains
       end if
     end if
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_4)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
   end subroutine check_options
   
@@ -280,17 +280,17 @@ contains
     !     graupel_params
     use special, only: Gammafunc
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='GAMMA_INITIALIZE'
 
-    integer(kind=vik) :: vnr_handle_5
+    type(timing_handle) :: vnr_handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
 
     ! moment gamma functions
 
@@ -504,7 +504,7 @@ contains
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_5)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
     
   end subroutine gamma_initialize
 

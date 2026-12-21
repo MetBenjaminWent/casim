@@ -37,9 +37,9 @@ contains
     ! NB The lookup table is stored as I(x,y)/x^2, then the x^2 
     ! term is restored after the interpolation is done in lookup_I  
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(*), optional, intent(in) :: filename
     real(wp) :: dlx,dly
@@ -49,11 +49,11 @@ contains
 
     character(len=*), parameter :: RoutineName='GENERATE_TABLES'
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
 
     if (present(filename))then
@@ -104,15 +104,15 @@ contains
 
     l_generate_tables=.false.
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine generate_tables
 
   real(wp) function J1_integrand(t)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! See equation 21 of Shipway (2015)    
     real(wp), intent(in) :: t
@@ -123,11 +123,11 @@ contains
 
     character(len=*), parameter :: RoutineName='J1_INTEGRAND'
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
     x=x_param
     y=y_param
@@ -144,41 +144,41 @@ contains
     J1_integrand = x*sqrt(x*x-t*t)/t*exp(expnt) &
        /sqrt(((x**3-t**3)/x**3)**0.6)/sqrt(0.5)
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
 
   end function J1_integrand
 
   real(wp) function J1(x, y, nterms)
     
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     real(wp), intent(in) :: x, y
     integer, intent(in) :: nterms
     character(len=*), parameter :: RoutineName='J1'
 
-    integer(kind=vik) :: vnr_handle_3
+    type(timing_handle) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
     x_param=x
     y_param=y
     
     J1 = simpson(J1_integrand, tol, x - tol, nterms)
 
-   IF (lprof_casim) CALL vernier_stop(vnr_handle_3)
+   IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
   end function J1
 
   subroutine lookup_I(x,y,J1)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! NB The lookup table is stored as I(x,y)/x^2, then the x^2 
     ! term is restored after the interpolation is done in lookup_I  
@@ -191,11 +191,11 @@ contains
 
     character(len=*), parameter :: RoutineName='LOOKUP_I'
 
-    integer(kind=vik) :: vnr_handle_4
+    type(timing_handle) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
 
     if (l_generate_tables)then
@@ -221,16 +221,16 @@ contains
        + J_table(ix,iy+1)*dx2*dy1 &
        + J_table(ix+1,iy+1)*dx1*dy1)
 
-   IF (lprof_casim) CALL vernier_stop(vnr_handle_4)
+   IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
   end subroutine lookup_I
 
 
   function simpson(f,a,b,N)
     
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     real(wp) :: f
     real(wp), intent(in) :: a,b
@@ -243,11 +243,11 @@ contains
 
     character(len=*), parameter :: RoutineName='SIMPSON'
 
-    integer(kind=vik) :: vnr_handle_5
+    type(timing_handle) :: vnr_handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
     
     s=0
     
@@ -264,7 +264,7 @@ contains
     
     simpson=h*s/3.
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_5)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
 
   end function simpson
 

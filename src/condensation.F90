@@ -42,58 +42,58 @@ contains
 
   subroutine condevp_initialise()
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Local variables
     character(len=*), parameter :: RoutineName='CONDEVP_INITIALISE'
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
     allocate(dnccn_all(aero_index%nccn))
     allocate(dmac_all(aero_index%nccn))
     allocate(dnccnd_all(aero_index%nin))
     allocate(dmad_all(aero_index%nin))
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine condevp_initialise  
 
   subroutine condevp_finalise()
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Local variables
     character(len=*), parameter :: RoutineName='CONDEVP_FINALISE'
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
     deallocate(dnccn_all)
     deallocate(dmac_all)
     deallocate(dnccnd_all)
     deallocate(dmad_all)
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
   end subroutine condevp_finalise  
 
   subroutine condevp(ixy_inner, dt, nz, qfields, procs, aerophys, aerochem,   &
        aeroact, dustphys, dustchem, dustliq, aerosol_procs, rhcrit_lev)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Subroutine arguments
     integer, intent(in) :: ixy_inner
@@ -141,11 +141,11 @@ contains
 
     character(len=*), parameter :: RoutineName='CONDEVP'
 
-    integer(kind=vik) :: vnr_handle_3
+    type(timing_handle) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
     
     tau=dt ! adjust instantaneously
 
@@ -384,7 +384,7 @@ contains
        end if
      end if 
    enddo
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_3)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
   end subroutine condevp
 end module condensation

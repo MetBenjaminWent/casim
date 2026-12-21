@@ -34,9 +34,9 @@ contains
   ! to provide appropriate accuracy for any values required.
   subroutine set_gammalookup(xmin, xmax, dx)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='SET_GAMMALOOKUP'
 
@@ -49,11 +49,11 @@ contains
     integer :: nargs
     integer :: i
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
     gammalookup_xmin=xmin
     gammalookup_xmax=xmax
@@ -70,15 +70,15 @@ contains
       arg=arg+dx
     end do
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine set_gammalookup
 
   function gammalookup(x)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='GAMMALOOKUP'
 
@@ -88,11 +88,11 @@ contains
     real(wp) :: xmin=1e-12, xmax=100.0, dx=.0001
     integer :: i_minus
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
     if (.not. l_gammalookup_set) then
       call set_gammalookup(xmin, xmax, dx)
@@ -102,7 +102,7 @@ contains
     i_minus=int((x - gammalookup_xmin)/gammalookup_dx)+1
     gammalookup=0.5*(gammalookup_val(i_minus)+gammalookup_val(i_minus+1))
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
   end function gammalookup
 
@@ -111,9 +111,9 @@ contains
   !================!
   function gammafunc1(x)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='GAMMAFUNC1'
 
@@ -122,11 +122,11 @@ contains
 
     real(wp) :: f,g,z
 
-    integer(kind=vik) :: vnr_handle_3
+    type(timing_handle) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
     f=huge(x)
     g=1
@@ -146,15 +146,15 @@ contains
     end if
     gammafunc1=f
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_3)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
   end function gammafunc1
 
   function erfg(x,c)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='ERFG'
 
@@ -164,11 +164,11 @@ contains
     real(wp) :: erfg, f, z
     integer :: j, cc
 
-    integer(kind=vik) :: vnr_handle_4
+    type(timing_handle) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
     z=x
     cc=c
@@ -198,15 +198,15 @@ contains
     f=f*((1-c)*abs(z)/z +c)
     erfg=f
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_4)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
   end function erfg
 
   function casim_erfc(x)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='CASIM_ERFC'
 
@@ -214,15 +214,15 @@ contains
     integer, parameter :: c=1
     real(wp) :: casim_erfc
 
-    integer(kind=vik) :: vnr_handle_5
+    type(timing_handle) :: vnr_handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
 
     casim_erfc=erfg(x,c)
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_5)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
 
   end function casim_erfc
 
@@ -231,26 +231,26 @@ contains
   ! This needs more work to get good accuracy
   function erfinv1(x)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='ERFINV1'
 
     real(wp), intent(in) :: x
     real(wp) :: erfinv1
 
-    integer(kind=vik) :: vnr_handle_6
+    type(timing_handle) :: vnr_handle_6
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_6, ModuleName//':'//RoutineName)
 
     erfinv1=.5*sqrt(pi)*(x+pi/12.0*x*x*x+7.0/480.0*pi*pi*x**5 &
          +127.0/40320*pi**3*x**7+4369.0/5806080*pi**4*x**9 &
          +34807.0/182476800.0*pi**5*x**11)
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_6)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_6, ModuleName//':'//RoutineName)
 
   end function erfinv1
 
@@ -259,9 +259,9 @@ contains
   ! Alternative version solves equation
   function erfinv2(x)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='ERFINV2'
 
@@ -270,11 +270,11 @@ contains
 
     real(wp) :: work, work_old, diff, erfx, erfx_old
 
-    integer(kind=vik) :: vnr_handle_7
+    type(timing_handle) :: vnr_handle_7
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_7, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_7, ModuleName//':'//RoutineName)
 
     diff=9999.0
     work_old=.2
@@ -289,7 +289,7 @@ contains
 
     erfinv2=work
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_7)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_7, ModuleName//':'//RoutineName)
 
   end function erfinv2
 
@@ -298,9 +298,9 @@ contains
   ! Alternative version solves equation
   function erfinv3(x, tol)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='ERFINV3'
 
@@ -310,11 +310,11 @@ contains
 
     real(wp) :: work, diff, erfx, derfx, tolval
 
-    integer(kind=vik) :: vnr_handle_8
+    type(timing_handle) :: vnr_handle_8
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_8, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_8, ModuleName//':'//RoutineName)
 
     tolval=1e-3
     if (present(tol)) tolval=tol
@@ -339,7 +339,7 @@ contains
     end if
     erfinv3=work
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_8)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_8, ModuleName//':'//RoutineName)
 
   end function erfinv3
 

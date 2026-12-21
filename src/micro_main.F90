@@ -152,9 +152,9 @@ contains
   subroutine initialise_micromain(il, iu, jl, ju, kl, ku,                 &
        is_in, ie_in, js_in, je_in, ks_in, ke_in, l_tendency)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='INITIALISE_MICROMAIN'
 
@@ -181,11 +181,11 @@ contains
 
     real(wp) :: beta_init
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
 
     l_warm_loc=l_warm ! Original setting
@@ -324,23 +324,23 @@ contains
     allocate(columns(nxy_inner))
 
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine initialise_micromain
 
   subroutine finalise_micromain()
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='FINALISE_MICROMAIN'
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
 !    nxy_inner = 2
 
@@ -394,7 +394,7 @@ contains
     deallocate(columns)
 
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
   end subroutine finalise_micromain
 
@@ -409,9 +409,9 @@ contains
        da12, da13, da14, da15, da16, da17,                                  &
        is_in, ie_in, js_in, je_in)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    use hail_diagnostic_fast_mod, ONLY: diagnose_hail_fast
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        use hail_diagnostic_fast_mod, ONLY: diagnose_hail_fast
 
     implicit none
 
@@ -507,11 +507,11 @@ contains
 
     INTEGER :: kc ! Casim Z-level
 
-    integer(kind=vik) :: vnr_handle_3
+    type(timing_handle) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
     if (casim_parent == parent_monc) casim_time = casim_time + dt
     ! (In the KiD model, casim_time is set to variable 'time')
@@ -859,7 +859,7 @@ contains
 !     call save_dg(sum(casdiags % SurfaceRainR(:, :))/nxny*3600.0, 'surface_precip_mmhr', i_dgtime)
 ! #endif
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_3)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
   end subroutine shipway_microphysics
 
@@ -878,9 +878,9 @@ contains
        , rhcrit_1d)
 
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    use casim_parent_mod, only: casim_parent, parent_um
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        use casim_parent_mod, only: casim_parent, parent_um
 
     implicit none
 
@@ -970,11 +970,11 @@ contains
 
     character(len=*), parameter :: RoutineName='MICROPHYSICS_COMMON'
 
-    integer(kind=vik) :: vnr_handle_4
+    type(timing_handle) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
     ! Apply RP scheme
     if ( l_rp2_casim ) then
@@ -2468,15 +2468,15 @@ contains
 
     end do ! ixy_inner
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_4)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
   end subroutine microphysics_common
 
   subroutine update_q(qfields_in, qfields, tend, l_aerosol, l_fixneg)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     real(wp), intent(in) :: qfields_in(:,:)
     real(wp), intent(inout) :: qfields(:,:)
@@ -2488,11 +2488,11 @@ contains
 
     character(len=*), parameter :: RoutineName='UPDATE_Q'
 
-    integer(kind=vik) :: vnr_handle_5
+    type(timing_handle) :: vnr_handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
 
     l_fix=.false.
     if (present(l_fixneg)) l_fix=l_fixneg
@@ -2534,7 +2534,7 @@ contains
        end do
     end if
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_5)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
 
   end subroutine update_q
 
@@ -2543,9 +2543,9 @@ contains
     ! Gathers all process rate diagnostics if in use and outputs them to the
     ! CASIM generic diagnostic fields, ready for use in any model.
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Indices of this particular grid square
     integer, intent(in) :: ixy_inner, i, j,ncall
@@ -2555,14 +2555,14 @@ contains
 
     character(len=*), parameter :: RoutineName='GATHER_PROCESS_DIAGNOSTICS'
 
-    integer(kind=vik) :: vnr_handle_6
+    type(timing_handle) :: vnr_handle_6
     INTEGER :: kc ! Casim Z-level
     INTEGER :: k  ! Loop counter in z-direction
 
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_6, ModuleName//':'//RoutineName)
 
     ! Based on code from RGS: fill in process rates:
 
@@ -4299,7 +4299,7 @@ contains
 
     end if ! ncall
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_6)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_6, ModuleName//':'//RoutineName)
 
   end subroutine gather_process_diagnostics
 end module micro_main

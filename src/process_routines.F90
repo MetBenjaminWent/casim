@@ -87,9 +87,9 @@ contains
   ! Allocate space to store the microphysical process rates
   subroutine allocate_procs(nxy_inner, procs, nz, nprocs, ntotalq)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='ALLOCATE_PROCS'
 
@@ -101,11 +101,11 @@ contains
 
     integer :: iproc, iq, ixy
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
     do ixy=1, nxy_inner
      do iproc=1, nprocs
@@ -121,15 +121,15 @@ contains
 
     !  call zero_procs(procs)
 
-     IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+     IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
    end subroutine allocate_procs
 
   subroutine zero_procs(procs, iprocs)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='ZERO_PROCS'
 
@@ -139,11 +139,11 @@ contains
     integer :: iproc, nproc, iq, i
     integer :: lb1, lb2, ub1, ub2
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
     lb1=lbound(procs,1)
     ub1=ubound(procs,1)
@@ -165,16 +165,16 @@ contains
           end do
        end do
     endif
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
   end subroutine zero_procs
  
 
   subroutine deallocate_procs(nxy_inner, procs)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='DEALLOCATE_PROCS'
 
@@ -183,11 +183,11 @@ contains
 
     integer :: iproc, iq, ixy
 
-    integer(kind=vik) :: vnr_handle_3
+    type(timing_handle) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
     do ixy=1, nxy_inner
     do iproc=lbound(procs,2), ubound(procs,2)
@@ -197,7 +197,7 @@ contains
       end do
     end do
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_3)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
   end subroutine deallocate_procs
 end module process_routines

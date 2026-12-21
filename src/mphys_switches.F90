@@ -533,9 +533,9 @@ contains
 
   subroutine set_mphys_switches(in_option, in_aerosol_option)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    use casim_parent_mod, only: casim_parent, parent_um
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        use casim_parent_mod, only: casim_parent, parent_um
 
     implicit none
 
@@ -547,11 +547,11 @@ contains
     logical :: l_on
     real :: k1,k2,k3
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
     if (.not. mphys_is_set) then
 
@@ -1034,16 +1034,16 @@ contains
       mphys_is_set=.true.
     end if
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine set_mphys_switches
 
   ! Allocate an index to a q variable
   subroutine allocq(i, iq, names, p_name)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='ALLOCQ'
     
@@ -1052,25 +1052,25 @@ contains
     character(10), intent(inout) :: names(:)
     character(*), intent(in) :: p_name
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
     i=iq+1
     iq=i
     names(iq)=adjustr(trim(p_name))
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
   end subroutine allocq
 
   subroutine allocp(proc, iproc, idgproc, p_name, l_onoff)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='ALLOCP'
     
@@ -1079,11 +1079,11 @@ contains
     character(*), intent(in) :: p_name
     logical, optional, intent(in) :: l_onoff
 
-    integer(kind=vik) :: vnr_handle_3
+    type(timing_handle) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
     iproc=iproc+1
     idgproc=idgproc+1
@@ -1096,7 +1096,7 @@ contains
       proc%on=.true.
     end if
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_3)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
   end subroutine allocp
 
@@ -1106,9 +1106,9 @@ contains
   ! or a ccn.
   subroutine alloca(i, iq, names, p_name, aero_index, i_ccn, i_in)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='ALLOCA'
  
@@ -1122,11 +1122,11 @@ contains
 
     integer :: is_ccn, is_in, nin, nccn
 
-    integer(kind=vik) :: vnr_handle_4
+    type(timing_handle) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
     is_ccn=0
     is_in=0
@@ -1163,7 +1163,7 @@ contains
       aero_index%nin=nin
     end if
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_4)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
   end subroutine alloca
 
@@ -1171,17 +1171,17 @@ contains
   ! Transfer namelist logicals to derived type for ease of use later
   subroutine derive_logicals()
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='DERIVE_LOGICALS'
 
-    integer(kind=vik) :: vnr_handle_5
+    type(timing_handle) :: vnr_handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
 
     if (l_kfsm) then
       ! Kalli's single moment scheme in use, so we need to switch off
@@ -1358,7 +1358,7 @@ contains
     if (.not. (pswitch%l_praut .or. pswitch%l_pracw)) l_pos5=.false.
     if (.not. (pswitch%l_prevp)) l_pos6=.false.
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_5)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
 
   end subroutine derive_logicals
 end module mphys_switches

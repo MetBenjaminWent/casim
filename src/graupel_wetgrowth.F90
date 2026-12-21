@@ -27,9 +27,9 @@ contains
     !< CODE TIDYING: Should move efficiencies into parameters
 
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Subroutine arguments
     integer, intent(in) :: ixy_inner
@@ -62,11 +62,11 @@ contains
 
     character(len=*), parameter :: RoutineName='WETGROWTH'
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
     do k = 1, nz
        if (.not. l_sigevap(k) .and. l_Tcold(k)) then 
@@ -171,7 +171,7 @@ contains
        endif
     enddo
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine wetgrowth
 end module graupel_wetgrowth

@@ -43,51 +43,51 @@ contains
 
   subroutine initialise_sedr()
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='INITIALISE_SEDR'
 
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
     allocate(flux_n1(nz), flux_n2(nz), flux_n3(nz), Grho(nz))
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine initialise_sedr
 
   subroutine finalise_sedr()
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='FINALISE_SEDR'
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
     deallocate(flux_n1, flux_n2, flux_n3, Grho)
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
   end subroutine finalise_sedr
 
   subroutine sedr(ixy_inner, qfields, aeroact, dustact,   &
        params, procs, aerosol_procs, precip1d, l_doaerosol)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='SEDR'
 
@@ -126,11 +126,11 @@ contains
     logical :: l_da_local  ! local tranfer of l_doaerosol
     ! If this is used, you can't trust the results.
 
-    integer(kind=vik) :: vnr_handle_3
+    type(timing_handle) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
     l_da_local=.false.
     if (present(l_doaerosol)) l_da_local=l_doaerosol
@@ -511,7 +511,7 @@ contains
       !if (params%l_3m) procs(params%i_3m, iproc%id)%column_data(k)=dm3
     end do
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_3)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
   end subroutine sedr
 
@@ -524,9 +524,9 @@ subroutine sedr_1M_2M(ixy_inner, step_length, qfields, aeroact, dustact,   &
 !!! the third prognostic moment is switched off. 
 
 ! UM dummy routines
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-USE um_types, ONLY: real_lsprec
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+    USE um_types, ONLY: real_lsprec
 
 use casim_parent_mod, only: casim_parent, parent_um
 
@@ -583,11 +583,11 @@ logical :: l_da_local  ! local tranfer of l_doaerosol
 logical :: l_sedim_generic
 ! If this is used, you can't trust the results.
 
-    integer(kind=vik) :: vnr_handle_4
+    type(timing_handle) :: vnr_handle_4
 !--------------------------------------------------------------------------
 ! End of header, no more declarations beyond here
 !--------------------------------------------------------------------------
-IF (lprof_casim) CALL vernier_start(vnr_handle_4, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
 if (present(l_doaerosol)) then
   l_da_local=l_doaerosol
@@ -1107,7 +1107,7 @@ do k=nz-1, 1, -1
 
 end do
 
-IF (lprof_casim) CALL vernier_stop(vnr_handle_4)
+IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
 end subroutine sedr_1M_2M
 

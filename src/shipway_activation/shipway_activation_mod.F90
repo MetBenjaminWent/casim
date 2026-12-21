@@ -40,9 +40,9 @@ contains
 
   subroutine calc_nccn(smax, nccn, nccni_dg)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     real(wp), intent(in) :: smax
     real(wp), intent(out) :: nccn
@@ -54,11 +54,11 @@ contains
 
     character(len=*), parameter :: RoutineName='CALC_NCCN'
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
     nccn=0.0
     do i=1,nmodes
@@ -71,16 +71,16 @@ contains
       end if
     end do
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine calc_nccn
 
 
   subroutine calc_LHS(w, T, pressure, alpha_c, entrain_fraction, LHSout)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     real(wp), intent(in) :: T ! Temperature (K)
     real(wp), intent(in) :: w ! vertical velocity (m/s)
@@ -102,11 +102,11 @@ contains
 
     character(len=*), parameter :: RoutineName='CALC_LHS'
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
     Tc = T-273.15
 
@@ -131,15 +131,15 @@ contains
 
     LHSout=LHS
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
   end subroutine calc_LHS
 
   subroutine set_inputs(s,sp,sm,ds)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Routine to choose sm,s,sp and ensure they sit within (xminx, xmax)
     real(wp), intent(inout) :: s, sp, sm, ds
@@ -151,11 +151,11 @@ contains
 
     character(len=*), parameter :: RoutineName='SET_INPUTS'
 
-    integer(kind=vik) :: vnr_handle_3
+    type(timing_handle) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
     ds=min(0.001, .5*abs(s))
     sp = s + ds
@@ -201,16 +201,16 @@ contains
       end do
     end do
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_3)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
   end subroutine set_inputs
 
 
   subroutine set_inputs_safe(sp,sm)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Routine to choose sm,sp and ensure they sit within (xminx, xmax)
     real(wp), intent(inout) :: sp, sm
@@ -220,11 +220,11 @@ contains
 
     character(len=*), parameter :: RoutineName='SET_INPUTS_SAFE'
 
-    integer(kind=vik) :: vnr_handle_4
+    type(timing_handle) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
 
     sm=0.0
@@ -237,15 +237,15 @@ contains
       end if
     end do
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_4)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
   end subroutine set_inputs_safe
 
   subroutine get_extent(s, sp, sm)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Routine to choose sm,sp and ensure they sit within (xminx, xmax)
     real(wp), intent(in) :: s
@@ -257,11 +257,11 @@ contains
 
     character(len=*), parameter :: RoutineName='GET_EXTENT'
 
-    integer(kind=vik) :: vnr_handle_5
+    type(timing_handle) :: vnr_handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
 
     sm=0.0
     sp=HUGE(sp)
@@ -272,15 +272,15 @@ contains
       end if
     end do
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_5)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
 
   end subroutine get_extent
 
   subroutine calc_RHS(s,RHS)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     real(wp), intent(inout) :: s
     real(wp), intent(out) :: RHS
@@ -294,11 +294,11 @@ contains
 
     character(len=*), parameter :: RoutineName='CALC_RHS'
 
-    integer(kind=vik) :: vnr_handle_6
+    type(timing_handle) :: vnr_handle_6
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_6, ModuleName//':'//RoutineName)
 
     RHS=0.0
     do i=1,nmodes
@@ -319,15 +319,15 @@ contains
       end if
     end do
 
-   IF (lprof_casim) CALL vernier_stop(vnr_handle_6)
+   IF (lprof_casim) CALL stop_timing(vnr_handle_6, ModuleName//':'//RoutineName)
 
   end subroutine calc_RHS
 
   subroutine calc_KC(T)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     real(wp), intent(in) :: T ! Temperature(K)
     real(wp) :: Ak
@@ -335,11 +335,11 @@ contains
 
     character(len=*), parameter :: RoutineName='CALC_KC'
 
-    integer(kind=vik) :: vnr_handle_7
+    type(timing_handle) :: vnr_handle_7
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_7, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_7, ModuleName//':'//RoutineName)
 
     Ak = 2.*Mw*zetasa/(Ru*T*rhow)
 
@@ -354,7 +354,7 @@ contains
      end if
     end do
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_7)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_7, ModuleName//':'//RoutineName)
 
   end subroutine calc_KC
 
@@ -362,9 +362,9 @@ contains
      w,T,pressure,alpha_c,ent_fraction,               &
      smax,nccn,nccni)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
     ! Use householders methods (e.g. Newton, Halley) to find roots.
 
     integer, intent(in) :: order, niter
@@ -384,14 +384,14 @@ contains
     real(wp) :: tolx=1e-6, toly ! This tolerence only necessary for very high numbers
     character(len=*), parameter :: RoutineName='SOLVE_NCCN_HOUSEHOLD'
 
-    integer(kind=vik) :: vnr_handle_8
+    type(timing_handle) :: vnr_handle_8
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_8, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_8, ModuleName//':'//RoutineName)
 
     if (.not. any(use_mode)) then
-      IF (lprof_casim) CALL vernier_stop(vnr_handle_8)
+      IF (lprof_casim) CALL stop_timing(vnr_handle_8, ModuleName//':'//RoutineName)
       return  ! If there's no aerosol present in any of the modes
     end if
 
@@ -442,7 +442,7 @@ contains
 
     call calc_nccn(smax, nccn, nccni)
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_8)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_8, ModuleName//':'//RoutineName)
 
     end subroutine solve_nccn_household
 
@@ -450,9 +450,9 @@ contains
      w,T,pressure,alpha_c,ent_fraction,               &
      smax,nccn,nccni)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     real(wp), intent(in)    :: w,T,pressure, alpha_c, ent_fraction
     real(wp), intent(out)   :: smax, nccn
@@ -474,14 +474,14 @@ contains
 
     character(len=*), parameter :: RoutineName='SOLVE_NCCN_BRENT'
 
-    integer(kind=vik) :: vnr_handle_9
+    type(timing_handle) :: vnr_handle_9
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_9, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_9, ModuleName//':'//RoutineName)
 
     if (.not. any(use_mode)) then
-      IF (lprof_casim) CALL vernier_stop(vnr_handle_9)
+      IF (lprof_casim) CALL stop_timing(vnr_handle_9, ModuleName//':'//RoutineName)
       return  ! If there's no aerosol present in any of the modes
     end if
 
@@ -561,15 +561,15 @@ contains
     est_smax_time=1.0/((psi1*w*C1/C2)/smax)
     call calc_nccn(smax, nccn, nccni)
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_9)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_9, ModuleName//':'//RoutineName)
 
   end subroutine solve_nccn_brent
 
   function smax_eq(sa)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     real(wp), intent(inout) :: sa
     real(wp) :: smax_eq
@@ -578,17 +578,17 @@ contains
 
     character(len=*), parameter :: RoutineName='SMAX_EQ'
 
-    integer(kind=vik) :: vnr_handle_10
+    type(timing_handle) :: vnr_handle_10
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_10, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_10, ModuleName//':'//RoutineName)
 
     call calc_RHS(sa,RHSout)
 
     smax_eq = RHSout - LHS_hold
 
-   IF (lprof_casim) CALL vernier_stop(vnr_handle_10)
+   IF (lprof_casim) CALL stop_timing(vnr_handle_10, ModuleName//':'//RoutineName)
 
   end function smax_eq
 
@@ -596,9 +596,9 @@ contains
   subroutine brent(f, a, b, x, iflag, ibrent, tolx, tolf, verbose, &
      iquad, isecant, imidpoint)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     real(wp) :: f
     real(wp), intent(inout) :: a, b
@@ -622,11 +622,11 @@ contains
 
     character(len=*), parameter :: RoutineName='BRENT'
 
-    integer(kind=vik) :: vnr_handle_11
+    type(timing_handle) :: vnr_handle_11
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_11, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_11, ModuleName//':'//RoutineName)
 
     iflag=-999
     ibrent=0
@@ -649,21 +649,21 @@ contains
     if (fa == 0)then
        x=a
        iflag=0
-       IF (lprof_casim) CALL vernier_stop(vnr_handle_11)
+       IF (lprof_casim) CALL stop_timing(vnr_handle_11, ModuleName//':'//RoutineName)
        return
     end if
 
     if (fb == 0)then
        x=b
        iflag=0
-       IF (lprof_casim) CALL vernier_stop(vnr_handle_11)
+       IF (lprof_casim) CALL stop_timing(vnr_handle_11, ModuleName//':'//RoutineName)
        return
     end if
 
     if ( fa*fb > 0 )then
        x=-999
        iflag=-1
-       IF (lprof_casim) CALL vernier_stop(vnr_handle_11)
+       IF (lprof_casim) CALL stop_timing(vnr_handle_11, ModuleName//':'//RoutineName)
        return
     end if
 
@@ -762,7 +762,7 @@ contains
     end if
 
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_11)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_11, ModuleName//':'//RoutineName)
     return
   end subroutine brent
 

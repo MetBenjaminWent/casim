@@ -37,19 +37,19 @@ contains
 
   subroutine initialise_passive_fields(kl_arg, ku_arg)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='INITIALISE_PASSIVE_FIELDS'
 
     integer, intent(in) :: kl_arg, ku_arg
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
 
     kl=kl_arg
@@ -69,7 +69,7 @@ contains
     allocate(TdegC(nz, nxy_inner))
     allocate(min_dz(nxy_inner))
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine initialise_passive_fields
 
@@ -77,9 +77,9 @@ contains
                                 dt_in, rho_in, p_in, exner_in,   &
                                 dz_in, w_in, tke_in, qfields)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='SET_PASSIVE_FIELDS'
 
@@ -94,11 +94,11 @@ contains
     real(wp), intent(in), target :: qfields(:,:,:)
     integer :: k, ixy_inner, ixy, jy, ix
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
     dt=dt_in
 
@@ -138,7 +138,7 @@ contains
     end do ! ixy_inner
     !nullify(theta)
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
   end subroutine set_passive_fields
 end module passive_fields

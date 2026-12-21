@@ -25,9 +25,9 @@ contains
 
   subroutine gaussfunclookup(iq, gauss_value, a, b)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Subroutine arguments
     integer, intent(in) :: iq !< parameter index relating to variable we're considering
@@ -37,11 +37,11 @@ contains
     ! Local variables
     character(len=*), parameter :: RoutineName='GAUSSFUNCLOOKUP'
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
     if ( present(a) .and. present(b)) then
       gauss_value=gauss_casim_func(a,b)
@@ -50,15 +50,15 @@ contains
       gauss_value=gaussfunc_save(iq)
     end if
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine gaussfunclookup
 
   subroutine gaussfunclookup_2d(iq, gauss_value, a, b)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Subroutine arguments
     integer, intent(in) :: iq !< parameter index relating to variable we're considering
@@ -70,11 +70,11 @@ contains
 
     character(len=*), parameter :: RoutineName='GAUSSFUNCLOOKUP_2D'
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
     ibin=int((a/max_mu)*(nbins_a-1))+1
     if (.not. l_save_2D(ibin,iq)) then
@@ -85,15 +85,15 @@ contains
       gauss_value=gaussfunc_save_2d(ibin,iq)
     end if
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
   end subroutine gaussfunclookup_2d
 
   function gauss_casim_func(a, b)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Subroutine arguments
     real(wp), intent(in) :: a, b !< function arguments
@@ -106,11 +106,11 @@ contains
 
     character(len=*), parameter :: RoutineName='GAUSS_CASIM_FUNC'
 
-    integer(kind=vik) :: vnr_handle_3
+    type(timing_handle) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
     gauss_sum=0.0
     t1=0.5*dt
@@ -124,7 +124,7 @@ contains
     end do Gaus_t1
     Gauss_casim_Func=gauss_sum*dt*dt
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_3)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
   end function Gauss_casim_Func
 end module gauss_casim_micro

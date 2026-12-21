@@ -13,24 +13,24 @@ SUBROUTINE cloud_frac_casim_mphys(k, pressure, T_in, T_l, rhcrit_lev, &
 
 USE variable_precision, ONLY: wp
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-IMPLICIT NONE
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+    IMPLICIT NONE
 
 INTEGER,  INTENT(IN)  :: k
 REAL(wp), INTENT(IN)  :: pressure, T_in, T_l, rhcrit_lev, qs, qv, cloud_mass, qfields
 REAL(wp), INTENT(OUT) :: cloud_mass_new
 
 CHARACTER(LEN=*),   PARAMETER :: RoutineName='CLOUD_FRAC_CASIM_MPHYS'
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
 !--------------------------------------------------------------------------
 ! End of header, no more declarations beyond here
 !--------------------------------------------------------------------------
-IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
 cloud_mass_new = cloud_mass
 
-IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
 END SUBROUTINE cloud_frac_casim_mphys
 

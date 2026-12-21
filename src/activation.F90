@@ -46,9 +46,9 @@ contains
 !PRF NB extra cfliq argument missing from activate call in condensation for non-um
 
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    use thresholds, only: cfliq_small
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        use thresholds, only: cfliq_small
     implicit none
 
     ! Subroutine arguments
@@ -98,11 +98,11 @@ contains
 
     character(len=*), parameter :: RoutineName='ACTIVATE'
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
     ! Apply RP scheme
     if ( l_rp2_casim ) then
@@ -449,7 +449,7 @@ contains
     dnccnd_all=dnccnd_all/dt * cf_liquid
     dnumber_d=dnumber_d/dt * cf_liquid
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine activate
 end module activation

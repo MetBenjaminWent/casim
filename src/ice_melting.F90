@@ -24,9 +24,9 @@ contains
   !>                             If just rescaling mass conversion for dry mode
   subroutine melting(ixy_inner, dt, nz, params, qfields, cffields, procs, l_sigevap, aeroice, dustact, aerosol_procs)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    USE mphys_switches,       ONLY: i_cfs, i_cfg
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        USE mphys_switches,       ONLY: i_cfs, i_cfg
 
     implicit none
 
@@ -65,11 +65,11 @@ contains
     
     character(len=*), parameter :: RoutineName='MELTING'
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
 !intiliase
     dmac=0.0
@@ -244,7 +244,7 @@ contains
        end if
     enddo
     
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine melting
 end module ice_melting

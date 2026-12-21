@@ -29,9 +29,9 @@ USE, INTRINSIC :: ISO_C_BINDING, ONLY:                   &
 ! value across CASIM.
 
 ! Dr Hook modules
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-USE vectlib_mod,      ONLY: powr_v, oneover_v, exp_v
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+    USE vectlib_mod,      ONLY: powr_v, oneover_v, exp_v
 
 IMPLICIT NONE
 
@@ -175,13 +175,13 @@ REAL, PARAMETER :: smallnum = 2.2e-14
                         ! Small value used in if tests
 LOGICAL :: l_psd_global
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
 CHARACTER(LEN=*), PARAMETER :: RoutineName='CASIM_MOMENTS'
 
 
 ! Start the subroutine
 
-IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 one_over_ai = 1.0 / params%c_x
 bi = params%d_x
 
@@ -342,7 +342,7 @@ ELSE
 END IF  ! l_psd_global
 
 
-IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 RETURN
 END SUBROUTINE casim_moments
 !#endif

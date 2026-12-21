@@ -25,9 +25,9 @@ contains
 
   subroutine racr(ixy_inner, dt, qfields, procs)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Subroutine arguments
     integer, intent(in) :: ixy_inner
@@ -48,11 +48,11 @@ contains
 
     character(len=*), parameter :: RoutineName='RACR'
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
     dnumber=0.0
     if (l_2mr) then
@@ -103,7 +103,7 @@ contains
 
 
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine racr
 
@@ -116,9 +116,9 @@ contains
   !< CODE TIDYING: Move efficiencies into parameters
   subroutine ice_aggregation(ixy_inner, dt, nz, l_Tcold, params, qfields, procs)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    USE special, only: Gammafunc
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        USE special, only: Gammafunc
 
     implicit none
 
@@ -142,11 +142,11 @@ contains
 
     character(len=*), parameter :: RoutineName='ICE_AGGREGATION'
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
     do k = 1, nz
        if (l_Tcold(k)) then 
@@ -192,7 +192,7 @@ contains
        end if
     enddo
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
   end subroutine ice_aggregation
 end module aggregation

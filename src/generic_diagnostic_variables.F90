@@ -555,9 +555,9 @@ CONTAINS
 
 SUBROUTINE allocate_diagnostic_space(i_start, i_end, j_start, j_end, k_start, k_end)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-USE mphys_parameters, ONLY: zero_real_wp
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+    USE mphys_parameters, ONLY: zero_real_wp
 
 IMPLICIT NONE
 
@@ -573,11 +573,11 @@ INTEGER, INTENT(IN) :: k_end ! End of k array
 CHARACTER(LEN=*), PARAMETER :: RoutineName='ALLOCATE_DIAGNOSTIC_SPACE'
 INTEGER :: k
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
 !--------------------------------------------------------------------------
 ! End of header, no more declarations beyond here
 !--------------------------------------------------------------------------
-IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
 IF ( casdiags % l_precip) THEN
 
@@ -1920,24 +1920,24 @@ END IF
 
 
 
-IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
 END SUBROUTINE allocate_diagnostic_space
 
 SUBROUTINE deallocate_diagnostic_space()
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-IMPLICIT NONE
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+    IMPLICIT NONE
 
 ! Local variables
 CHARACTER(LEN=*), PARAMETER :: RoutineName='DEALLOCATE_DIAGNOSTIC_SPACE'
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
 !--------------------------------------------------------------------------
 ! End of header, no more declarations beyond here
 !--------------------------------------------------------------------------
-IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
 ! Remember to deallocate all memory in the reverse order that it was
 ! allocated.
@@ -2672,7 +2672,7 @@ casdiags % l_tendency_dg   = .FALSE.
 casdiags % l_radar         = .FALSE.
 casdiags % l_hail          = .FALSE.
 
-IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
 END SUBROUTINE deallocate_diagnostic_space
 

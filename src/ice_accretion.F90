@@ -33,9 +33,9 @@ subroutine iacc(ixy_inner, dt, nz, l_Tcold, params_X, params_Y, params_Z, qfield
     !
     !< CODE TIDYING: Move efficiencies into parameters
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+    implicit none
 
 ! Subroutine arguments
 integer, intent(in) :: ixy_inner
@@ -97,11 +97,11 @@ integer :: Zi_2m ! index for number of hydrometeor
 
 character(len=*), parameter :: RoutineName='IACC'
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
 !--------------------------------------------------------------------------
 ! End of header, no more declarations beyond here
 !--------------------------------------------------------------------------
-IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
 ! Initialise increments
 dmass_X = 0.0_wp
@@ -455,7 +455,7 @@ do k = 1, nz
   end if
 enddo
 
-IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
 end subroutine iacc
 end module ice_accretion

@@ -17,9 +17,9 @@ contains
 
   subroutine preconditioner(ixy_inner, qfields)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='PRECONDITIONER'
 
@@ -30,11 +30,11 @@ contains
     integer :: k
     logical :: l_temp
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
     do k=ubound(precondition,1)-1, 1, -1
       ! Do we have any existing hydrometeor mass?
@@ -63,7 +63,7 @@ contains
       precondition(k,ixy_inner)=l_temp
     end do
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine preconditioner
 end module Preconditioning

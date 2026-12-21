@@ -30,9 +30,9 @@ contains
 
   function Gfunc(mu, p1, p2, p3)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='GFUNC'
 
@@ -42,11 +42,11 @@ contains
 !   real(wp) :: GfuncL
     real(wp) :: k1, k2, k3
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
     k3=p2-p1
     k1=(p3-p2)/k3
@@ -59,15 +59,15 @@ contains
 
     Gfunc=GammaFunc(1.0+mu+p1)**k1*GammaFunc(1.0+mu+p2)**k2*GammaFunc(1.0+mu+p3)
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end function Gfunc
 
   function Hfunc(m1,m2,m3, p1, p2, p3)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='HFUNC'
 
@@ -76,11 +76,11 @@ contains
     real(wp) :: Hfunc
     real(wp) :: k1, k2, k3
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
     k3=p2-p1
     k1=(p3-p2)/k3
@@ -88,15 +88,15 @@ contains
 
     Hfunc=exp(k1*log(m1)+k2*log(m2)+log(m3))
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
   end function Hfunc
 
   subroutine set_mu_lookup(p1, p2, p3, ind, val)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='SET_MU_LOOKUP'
 
@@ -105,11 +105,11 @@ contains
 
     integer :: i, lb, ub
 
-    integer(kind=vik) :: vnr_handle_3
+    type(timing_handle) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
     lb=lbound(ind,1)
     ub=ubound(ind,1)
@@ -119,15 +119,15 @@ contains
       val(i)=Gfunc(ind(i), p1, p2, p3)
     end do
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_3)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
   end subroutine set_mu_lookup
 
   subroutine get_slope_generic(params, n0, lam, mu, mass, num, m3)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='GET_SLOPE_GENERIC'
 
@@ -139,11 +139,11 @@ contains
 
     real(wp) :: m1, m2, p1, p2, p3
 
-    integer(kind=vik) :: vnr_handle_4
+    type(timing_handle) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
     m1=mass/params%c_x
     ! p1=params%p1
@@ -177,16 +177,16 @@ contains
       call throw_mphys_error(bad_values, ModuleName//':'//RoutineName, std_msg)
     end if
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_4)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
 
   end subroutine get_slope_generic
 
   subroutine get_slope_generic_kf(ixy_inner, k, params, n0, lam, mu, lams, mass, Tk, num, &
                                m3)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='GET_SLOPE_GENERIC_KF'
 
@@ -205,11 +205,11 @@ contains
 
     integer  :: points
 
-    integer(kind=vik) :: vnr_handle_5
+    type(timing_handle) :: vnr_handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
 
     m1=mass/params%c_x
     p1=params%p1
@@ -298,15 +298,15 @@ contains
       call throw_mphys_error(bad_values, ModuleName//':'//RoutineName, std_msg)
     end if
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_5)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
 
   end subroutine get_slope_generic_kf
 
   subroutine get_mu(m1, m2, m3, p1, p2, p3, mu, mu_g_o, mu_i_o)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='GET_MU'
 
@@ -320,11 +320,11 @@ contains
     integer  :: i
     real(wp) :: k1, k2, pos
 
-    integer(kind=vik) :: vnr_handle_6
+    type(timing_handle) :: vnr_handle_6
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_6, ModuleName//':'//RoutineName)
 
     if (present(mu_g_o) .and. present(mu_i_o)) then
       muG=mu_g_o
@@ -356,16 +356,16 @@ contains
       end if
     end if
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_6)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_6, ModuleName//':'//RoutineName)
 
   end subroutine get_mu
 
   ! 3M version
   subroutine get_lam_n0_3M(m1, m2, m3, params, mu, lam, n0)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='GET_LAM_N0_3M'
 
@@ -378,11 +378,11 @@ contains
     real(wp) :: p, m
     real(wp) :: l2
 
-    integer(kind=vik) :: vnr_handle_7
+    type(timing_handle) :: vnr_handle_7
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_7, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_7, ModuleName//':'//RoutineName)
 
     !    l2 = 1./(p2-p3)
     !
@@ -399,16 +399,16 @@ contains
 
     n0=lam**(p)*m*GammaFunc(1.0+mu)/GammaFunc(1.0+mu+p)
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_7)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_7, ModuleName//':'//RoutineName)
 
   end subroutine get_lam_n0_3M
 
   ! 2M version
   subroutine get_lam_n0_2M(m1, m2, params, lam, n0, id)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='GET_LAM_N0_2M'
 
@@ -420,11 +420,11 @@ contains
 
     real(wp) :: p, m
 
-    integer(kind=vik) :: vnr_handle_8
+    type(timing_handle) :: vnr_handle_8
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_8, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_8, ModuleName//':'//RoutineName)
     
     if (l_kfsm .and. id == 3) then 
        ! field formulation of ice psd, p2 can vary, so need to calc the gamma and inverse  
@@ -444,16 +444,16 @@ contains
        n0=lam**(params%p2)*m2*params%gam_1_mu/params%gam_1_mu_p2
     endif
  
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_8)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_8, ModuleName//':'//RoutineName)
 
   end subroutine get_lam_n0_2M
 
   ! 1M version
   subroutine get_lam_n0_1M(m1, params, lam, n0)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='GET_LAM_N0_1M'
 
@@ -461,11 +461,11 @@ contains
     real(wp), intent(in) :: m1, n0 
     real(wp), intent(out) :: lam
 
-    integer(kind=vik) :: vnr_handle_9
+    type(timing_handle) :: vnr_handle_9
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_9, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_9, ModuleName//':'//RoutineName)
 
     !
     ! Fixing Nx is equivalent to having n0=na*lam**(1+mu)
@@ -477,15 +477,15 @@ contains
 
     lam = (n0*params%gam_1_mu_p1/params%gam_1_mu*m1**(-1.0))**(params%inv_p1)
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_9)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_9, ModuleName//':'//RoutineName)
 
   end subroutine get_lam_n0_1M
 
   subroutine get_lam_n0_1M_KF(m1, params, lam, n0, id)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='GET_LAM_N0_1M_KF'
 
@@ -496,11 +496,11 @@ contains
     integer, intent(in) :: id
     real(wp) :: na, nb
 
-    integer(kind=vik) :: vnr_handle_10
+    type(timing_handle) :: vnr_handle_10
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_10, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_10, ModuleName//':'//RoutineName)
 
     !
     ! Fixing Nx is equivalent to having n0=na*lam**(1+mu)
@@ -527,16 +527,16 @@ contains
       lam = (n0*params%gam_1_mu_p1/params%gam_1_mu*m1**(-1.0))**(params%inv_p1)
     end if ! id / l_kfsm
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_10)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_10, ModuleName//':'//RoutineName)
 
   end subroutine get_lam_n0_1M_KF
 
   ! Get n0 given a moment and lamda and mu
   subroutine get_n0(m, p, mu, lam, n0)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='GET_N0'
 
@@ -544,38 +544,38 @@ contains
     real(wp), intent(in) :: p
     real(wp), intent(out) :: n0
 
-    integer(kind=vik) :: vnr_handle_11
+    type(timing_handle) :: vnr_handle_11
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_11, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_11, ModuleName//':'//RoutineName)
 
     n0=m/(GammaFunc(1+mu+p)*lam**(-p)/GammaFunc(1+mu))
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_11)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_11, ModuleName//':'//RoutineName)
 
   end subroutine get_n0
 
   function moment(n0,lam,mu,p)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     character(len=*), parameter :: RoutineName='MOMENT'
 
     real(wp), intent(in) :: n0, lam, mu, p
     real(wp) :: moment
 
-    integer(kind=vik) :: vnr_handle_12
+    type(timing_handle) :: vnr_handle_12
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_12, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_12, ModuleName//':'//RoutineName)
 
     moment=n0*GammaFunc(1+mu+p)*lam**(-p)/GammaFunc(1+mu)
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_12)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_12, ModuleName//':'//RoutineName)
 
   end function moment
 end module lookup

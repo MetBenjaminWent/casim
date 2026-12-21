@@ -45,9 +45,9 @@ contains
   !> OPTIMISATION POSSIBILITIES:
   subroutine hallet_mossop(ixy_inner, dt, nz, cffields, procs)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Subroutine arguments
     integer, intent(in) :: ixy_inner
@@ -69,11 +69,11 @@ contains
 
     character(len=*), parameter :: RoutineName='HALLET_MOSSOP'
 
-    integer(kind=vik) :: vnr_handle_1
+    type(timing_handle) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
     ! Apply RP scheme
     if ( l_rp2_casim ) then
@@ -81,7 +81,7 @@ contains
     endif
 
     if (.not. ice_params%l_2m) then
-      IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+      IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
       return
     end if
     
@@ -169,7 +169,7 @@ contains
        end if
     enddo
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_1)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
 
   end subroutine hallet_mossop
 
@@ -178,9 +178,9 @@ contains
 !--------------------------------------------------------------------------------
   subroutine droplet_shattering(ixy_inner, dt, nz, cffields, qfields, procs)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-   implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+       implicit none
 
    ! Subroutine arguments
    integer, intent(in) :: ixy_inner
@@ -203,14 +203,14 @@ contains
 
    character(len=*), parameter :: RoutineName='DROPLET_SHATTERING'
 
-    integer(kind=vik) :: vnr_handle_2
+    type(timing_handle) :: vnr_handle_2
    !--------------------------------------------------------------------------
    ! End of header, no more declarations beyond here
    !--------------------------------------------------------------------------
-   IF (lprof_casim) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
+   IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
    if (.not. ice_params%l_2m) then
-     IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+     IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
      return
    end if
    
@@ -278,7 +278,7 @@ contains
       end if
    enddo
 
-   IF (lprof_casim) CALL vernier_stop(vnr_handle_2)
+   IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
 
  end subroutine droplet_shattering
 
@@ -287,9 +287,9 @@ contains
 
  subroutine ice_collision(ixy_inner, dt, nz, cffields, procs)
 
-    use vernier_mod, only: vernier_start, vernier_stop, vik
-    use vernier_timing_mod, only: lprof_casim
-    implicit none
+    use timing_flag_casim, only: lprof_casim
+    use timing_mod, only: timing_handle, start_timing, stop_timing
+        implicit none
 
     ! Subroutine arguments
     integer, intent(in) :: ixy_inner    
@@ -310,14 +310,14 @@ contains
 
     character(len=*), parameter :: RoutineName='ICE_COLLISION'
 
-    integer(kind=vik) :: vnr_handle_3
+    type(timing_handle) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
     if (.not. ice_params%l_2m) then
-      IF (lprof_casim) CALL vernier_stop(vnr_handle_3)
+      IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
       return
     end if
     
@@ -385,7 +385,7 @@ contains
        end if
     enddo
 
-    IF (lprof_casim) CALL vernier_stop(vnr_handle_3)
+    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
 
   end subroutine ice_collision
 
