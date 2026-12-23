@@ -49,18 +49,18 @@ contains
     ! Local variables
     character(len=*), parameter :: RoutineName='CONDEVP_INITIALISE'
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     allocate(dnccn_all(aero_index%nccn))
     allocate(dmac_all(aero_index%nccn))
     allocate(dnccnd_all(aero_index%nin))
     allocate(dmad_all(aero_index%nin))
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine condevp_initialise  
 
@@ -73,18 +73,18 @@ contains
     ! Local variables
     character(len=*), parameter :: RoutineName='CONDEVP_FINALISE'
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     deallocate(dnccn_all)
     deallocate(dmac_all)
     deallocate(dnccnd_all)
     deallocate(dmad_all)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end subroutine condevp_finalise  
 
@@ -141,11 +141,11 @@ contains
 
     character(len=*), parameter :: RoutineName='CONDEVP'
 
-    type(timing_handle) :: vnr_handle_3
+    type(timing_handle) :: handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_3, ModuleName//':'//RoutineName)
     
     tau=dt ! adjust instantaneously
 
@@ -384,7 +384,7 @@ contains
        end if
      end if 
    enddo
-    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
 
   end subroutine condevp
 end module condensation

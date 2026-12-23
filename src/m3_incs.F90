@@ -28,15 +28,15 @@ contains
     real(wp), intent(in) :: p3
     real(wp), intent(out) :: dm3_x
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     dm3_x = -(c_y/c_x)**(p3/3.0) * dm3_y
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine m3_inc_type4
 
@@ -57,11 +57,11 @@ contains
     
     real(wp) :: k1, k2, k3
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     k3 = p2-p1
     k1 = (p3-p2)/k3
@@ -69,7 +69,7 @@ contains
 
     dm3 = (Gfunc(mu, p1, p2, p3)*dm1**(-k1)*dm2**(-k2))
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end subroutine m3_inc_type3
 
@@ -91,11 +91,11 @@ contains
     real(wp) :: k1, k2, k3
     real(wp) :: fac
 
-    type(timing_handle) :: vnr_handle_3
+    type(timing_handle) :: handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_3, ModuleName//':'//RoutineName)
 
     if (m1 > 0.0) then
       k1 = p3-p2
@@ -128,7 +128,7 @@ contains
       call m3_inc_type3(p1, p2, p3, dm1, dm2, dm3, mu_init)
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
 
   end subroutine m3_inc_type2
 
@@ -145,15 +145,15 @@ contains
     real(wp), intent(in) :: m1, m2, dm1
     real(wp), intent(out) :: dm2
 
-    type(timing_handle) :: vnr_handle_4
+    type(timing_handle) :: handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_4, ModuleName//':'//RoutineName)
 
     dm2 = dm1*m1/m2
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_4, ModuleName//':'//RoutineName)
 
   end subroutine m3_inc_type1
 end module m3_incs

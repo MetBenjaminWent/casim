@@ -44,17 +44,17 @@ contains
     ! Local variables
     character(len=*), parameter :: RoutineName='INITIALISE_DISTRIBUTIONS'
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     allocate(dist_lambda(nz,nspecies), dist_mu(nz,nspecies), dist_n0(nz,nspecies), &
              dist_lams(nz, nspecies, 2), m1(nz), m2(nz), m3(nz), m3_old(nz),       &
              a_s(nz), b_s(nz))
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine initialise_distributions
 
@@ -87,11 +87,11 @@ contains
 
     character(len=*), parameter :: RoutineName='QUERY_DISTRIBUTIONS'
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     mu_maxes_calc=max_mu_frac*max_mu
 
@@ -346,7 +346,7 @@ contains
       
    end do ! k
 
-   IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+   IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
  end subroutine query_distributions
 

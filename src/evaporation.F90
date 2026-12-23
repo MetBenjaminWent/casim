@@ -68,11 +68,11 @@ contains
 
     character(len=*), parameter :: RoutineName='REVP'
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
     
     do k = 1, nz
        
@@ -216,7 +216,7 @@ contains
        end if
     enddo
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine revp
 end module evaporation

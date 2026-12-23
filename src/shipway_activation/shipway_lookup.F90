@@ -49,11 +49,11 @@ contains
 
     character(len=*), parameter :: RoutineName='GENERATE_TABLES'
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
 
     if (present(filename))then
@@ -104,7 +104,7 @@ contains
 
     l_generate_tables=.false.
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine generate_tables
 
@@ -123,11 +123,11 @@ contains
 
     character(len=*), parameter :: RoutineName='J1_INTEGRAND'
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     x=x_param
     y=y_param
@@ -144,7 +144,7 @@ contains
     J1_integrand = x*sqrt(x*x-t*t)/t*exp(expnt) &
        /sqrt(((x**3-t**3)/x**3)**0.6)/sqrt(0.5)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
 
   end function J1_integrand
@@ -159,18 +159,18 @@ contains
     integer, intent(in) :: nterms
     character(len=*), parameter :: RoutineName='J1'
 
-    type(timing_handle) :: vnr_handle_3
+    type(timing_handle) :: handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_3, ModuleName//':'//RoutineName)
 
     x_param=x
     y_param=y
     
     J1 = simpson(J1_integrand, tol, x - tol, nterms)
 
-   IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+   IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
 
   end function J1
 
@@ -191,11 +191,11 @@ contains
 
     character(len=*), parameter :: RoutineName='LOOKUP_I'
 
-    type(timing_handle) :: vnr_handle_4
+    type(timing_handle) :: handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_4, ModuleName//':'//RoutineName)
 
 
     if (l_generate_tables)then
@@ -221,7 +221,7 @@ contains
        + J_table(ix,iy+1)*dx2*dy1 &
        + J_table(ix+1,iy+1)*dx1*dy1)
 
-   IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+   IF (lprof_casim) CALL stop_timing(handle_4, ModuleName//':'//RoutineName)
 
   end subroutine lookup_I
 
@@ -243,11 +243,11 @@ contains
 
     character(len=*), parameter :: RoutineName='SIMPSON'
 
-    type(timing_handle) :: vnr_handle_5
+    type(timing_handle) :: handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_5, ModuleName//':'//RoutineName)
     
     s=0
     
@@ -264,7 +264,7 @@ contains
     
     simpson=h*s/3.
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_5, ModuleName//':'//RoutineName)
 
   end function simpson
 

@@ -54,11 +54,11 @@ contains
 
     character(len=*), parameter :: RoutineName='CALC_NCCN'
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     nccn=0.0
     do i=1,nmodes
@@ -71,7 +71,7 @@ contains
       end if
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine calc_nccn
 
@@ -102,11 +102,11 @@ contains
 
     character(len=*), parameter :: RoutineName='CALC_LHS'
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     Tc = T-273.15
 
@@ -131,7 +131,7 @@ contains
 
     LHSout=LHS
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end subroutine calc_LHS
 
@@ -151,11 +151,11 @@ contains
 
     character(len=*), parameter :: RoutineName='SET_INPUTS'
 
-    type(timing_handle) :: vnr_handle_3
+    type(timing_handle) :: handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_3, ModuleName//':'//RoutineName)
 
     ds=min(0.001, .5*abs(s))
     sp = s + ds
@@ -201,7 +201,7 @@ contains
       end do
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
 
   end subroutine set_inputs
 
@@ -220,11 +220,11 @@ contains
 
     character(len=*), parameter :: RoutineName='SET_INPUTS_SAFE'
 
-    type(timing_handle) :: vnr_handle_4
+    type(timing_handle) :: handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_4, ModuleName//':'//RoutineName)
 
 
     sm=0.0
@@ -237,7 +237,7 @@ contains
       end if
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_4, ModuleName//':'//RoutineName)
 
   end subroutine set_inputs_safe
 
@@ -257,11 +257,11 @@ contains
 
     character(len=*), parameter :: RoutineName='GET_EXTENT'
 
-    type(timing_handle) :: vnr_handle_5
+    type(timing_handle) :: handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_5, ModuleName//':'//RoutineName)
 
     sm=0.0
     sp=HUGE(sp)
@@ -272,7 +272,7 @@ contains
       end if
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_5, ModuleName//':'//RoutineName)
 
   end subroutine get_extent
 
@@ -294,11 +294,11 @@ contains
 
     character(len=*), parameter :: RoutineName='CALC_RHS'
 
-    type(timing_handle) :: vnr_handle_6
+    type(timing_handle) :: handle_6
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_6, ModuleName//':'//RoutineName)
 
     RHS=0.0
     do i=1,nmodes
@@ -319,7 +319,7 @@ contains
       end if
     end do
 
-   IF (lprof_casim) CALL stop_timing(vnr_handle_6, ModuleName//':'//RoutineName)
+   IF (lprof_casim) CALL stop_timing(handle_6, ModuleName//':'//RoutineName)
 
   end subroutine calc_RHS
 
@@ -335,11 +335,11 @@ contains
 
     character(len=*), parameter :: RoutineName='CALC_KC'
 
-    type(timing_handle) :: vnr_handle_7
+    type(timing_handle) :: handle_7
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_7, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_7, ModuleName//':'//RoutineName)
 
     Ak = 2.*Mw*zetasa/(Ru*T*rhow)
 
@@ -354,7 +354,7 @@ contains
      end if
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_7, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_7, ModuleName//':'//RoutineName)
 
   end subroutine calc_KC
 
@@ -384,14 +384,14 @@ contains
     real(wp) :: tolx=1e-6, toly ! This tolerence only necessary for very high numbers
     character(len=*), parameter :: RoutineName='SOLVE_NCCN_HOUSEHOLD'
 
-    type(timing_handle) :: vnr_handle_8
+    type(timing_handle) :: handle_8
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_8, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_8, ModuleName//':'//RoutineName)
 
     if (.not. any(use_mode)) then
-      IF (lprof_casim) CALL stop_timing(vnr_handle_8, ModuleName//':'//RoutineName)
+      IF (lprof_casim) CALL stop_timing(handle_8, ModuleName//':'//RoutineName)
       return  ! If there's no aerosol present in any of the modes
     end if
 
@@ -442,7 +442,7 @@ contains
 
     call calc_nccn(smax, nccn, nccni)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_8, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_8, ModuleName//':'//RoutineName)
 
     end subroutine solve_nccn_household
 
@@ -474,14 +474,14 @@ contains
 
     character(len=*), parameter :: RoutineName='SOLVE_NCCN_BRENT'
 
-    type(timing_handle) :: vnr_handle_9
+    type(timing_handle) :: handle_9
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_9, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_9, ModuleName//':'//RoutineName)
 
     if (.not. any(use_mode)) then
-      IF (lprof_casim) CALL stop_timing(vnr_handle_9, ModuleName//':'//RoutineName)
+      IF (lprof_casim) CALL stop_timing(handle_9, ModuleName//':'//RoutineName)
       return  ! If there's no aerosol present in any of the modes
     end if
 
@@ -561,7 +561,7 @@ contains
     est_smax_time=1.0/((psi1*w*C1/C2)/smax)
     call calc_nccn(smax, nccn, nccni)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_9, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_9, ModuleName//':'//RoutineName)
 
   end subroutine solve_nccn_brent
 
@@ -578,17 +578,17 @@ contains
 
     character(len=*), parameter :: RoutineName='SMAX_EQ'
 
-    type(timing_handle) :: vnr_handle_10
+    type(timing_handle) :: handle_10
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_10, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_10, ModuleName//':'//RoutineName)
 
     call calc_RHS(sa,RHSout)
 
     smax_eq = RHSout - LHS_hold
 
-   IF (lprof_casim) CALL stop_timing(vnr_handle_10, ModuleName//':'//RoutineName)
+   IF (lprof_casim) CALL stop_timing(handle_10, ModuleName//':'//RoutineName)
 
   end function smax_eq
 
@@ -622,11 +622,11 @@ contains
 
     character(len=*), parameter :: RoutineName='BRENT'
 
-    type(timing_handle) :: vnr_handle_11
+    type(timing_handle) :: handle_11
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_11, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_11, ModuleName//':'//RoutineName)
 
     iflag=-999
     ibrent=0
@@ -649,21 +649,21 @@ contains
     if (fa == 0)then
        x=a
        iflag=0
-       IF (lprof_casim) CALL stop_timing(vnr_handle_11, ModuleName//':'//RoutineName)
+       IF (lprof_casim) CALL stop_timing(handle_11, ModuleName//':'//RoutineName)
        return
     end if
 
     if (fb == 0)then
        x=b
        iflag=0
-       IF (lprof_casim) CALL stop_timing(vnr_handle_11, ModuleName//':'//RoutineName)
+       IF (lprof_casim) CALL stop_timing(handle_11, ModuleName//':'//RoutineName)
        return
     end if
 
     if ( fa*fb > 0 )then
        x=-999
        iflag=-1
-       IF (lprof_casim) CALL stop_timing(vnr_handle_11, ModuleName//':'//RoutineName)
+       IF (lprof_casim) CALL stop_timing(handle_11, ModuleName//':'//RoutineName)
        return
     end if
 
@@ -762,7 +762,7 @@ contains
     end if
 
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_11, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_11, ModuleName//':'//RoutineName)
     return
   end subroutine brent
 

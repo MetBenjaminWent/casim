@@ -36,11 +36,11 @@ contains
     real(wp) :: Sc ! Schmidt number
     real(wp) :: a_x, b_x, f_x
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     a_x=params%a_x
     b_x=params%b_x
@@ -61,7 +61,7 @@ contains
     ! for computational efficiency/accuracy changed from...
     ![' ']    !*(lam + 0.5*f_x)**(-(0.5*b_x + mu + 2.5))*lam**(1.+mu)) &
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine ventilation_3M
 
@@ -83,11 +83,11 @@ contains
     real(wp) :: Sc ! Schmidt number
     real(wp) :: a_x, b_x, f_x
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     a_x=params%a_x
     b_x=params%b_x
@@ -107,7 +107,7 @@ contains
     ! for computational efficiency/accuracy changed from...
     ![' ']    !*(lam + 0.5*f_x)**(-(0.5*b_x + mu + 2.5))*lam**(1.+mu)) &
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end subroutine ventilation_1M_2M
 end module ventfac

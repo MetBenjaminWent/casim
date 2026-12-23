@@ -49,11 +49,11 @@ contains
     integer :: k
     character(len=*), parameter :: RoutineName='ALLOCATE_AEROSOL'
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     !------------------------
     ! First allocate aerophys
@@ -84,7 +84,7 @@ contains
       if (present(initphys)) aerochem(k)=initchem
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine allocate_aerosol
 
@@ -108,11 +108,11 @@ contains
     integer :: k
     character(len=*), parameter :: RoutineName='DEALLOCATE_AEROSOL'
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     !------------------------
     ! First deallocate aerophys
@@ -137,7 +137,7 @@ contains
       deallocate(aerochem(k)%bk)
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end subroutine deallocate_aerosol
 
@@ -207,11 +207,11 @@ contains
     ! during hydrometeor sedimentation. Limiting the maximum mean mass stops these edge
     ! effects dominating the aerosol and eventually hydrometeor fields.
 
-    type(timing_handle) :: vnr_handle_3
+    type(timing_handle) :: handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_3, ModuleName//':'//RoutineName)
 
     ! Some diagnostic strings
     if (present(icall)) then
@@ -660,7 +660,7 @@ contains
       end if
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
 
   end subroutine examine_aerosol
 
@@ -698,11 +698,11 @@ contains
 
     character(len=*), parameter :: RoutineName='ABDULRAZZAKGHAN2000'
 
-    type(timing_handle) :: vnr_handle_4
+    type(timing_handle) :: handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_4, ModuleName//':'//RoutineName)
 
     l_useactive=.false.
     if (present(active_phys)) l_useactive=active_phys%nact > ccn_tidy .and. l_active_inarg2000
@@ -793,7 +793,7 @@ contains
     nccn=.99*nccn ! Don't allow all aerosol to be removed.
     deallocate(s_cr)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_4, ModuleName//':'//RoutineName)
 
   end subroutine AbdulRazzakGhan2000
 
@@ -833,8 +833,8 @@ contains
     REAL(wp), INTENT(OUT) :: dnccn(:) ! number of activated aerosol
     REAL(wp) :: s_cr_active_d
 
-    type(timing_handle) :: vnr_handle_5
-    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    type(timing_handle) :: handle_5
+    IF (lprof_casim) CALL start_timing(handle_5, ModuleName//':'//RoutineName)
 
     l_useactive=.false.
     if (present(active_phys)) l_useactive=active_phys%nact > ccn_tidy .and. l_active_inarg2000
@@ -971,7 +971,7 @@ contains
     dnccn=.99*dnccn
     deallocate(s_cr)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_5, ModuleName//':'//RoutineName)
  
  end subroutine AbdulRazzakGhan2000_dust
 
@@ -1005,14 +1005,14 @@ contains
     real(wp) :: moment_logn
     character(len=*), parameter :: RoutineName='MOMENT_LOGN'
 
-    type(timing_handle) :: vnr_handle_6    !--------------------------------------------------------------------------
+    type(timing_handle) :: handle_6    !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_6, ModuleName//':'//RoutineName)
 
     moment_logn=N*rm**p*exp(.5*p*p*log(sigma)**2)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_6, ModuleName//':'//RoutineName)
 
   end function moment_logn
 
@@ -1047,11 +1047,11 @@ contains
     ! Local variables
 
     character(len=*), parameter :: RoutineName='UPPERPARTIAL_MOMENT_LOGN'
-    type(timing_handle) :: vnr_handle_7
+    type(timing_handle) :: handle_7
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_7, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_7, ModuleName//':'//RoutineName)
 
 
     if (rcrit==0.0) then
@@ -1061,7 +1061,7 @@ contains
            * .5*casim_erfc((log(rcrit/rm)/log(sigma) - p*log(sigma))/sqrt(2.0))
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_7, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_7, ModuleName//':'//RoutineName)
 
   end function upperpartial_moment_logn
 
@@ -1096,17 +1096,17 @@ contains
     ! Local variables
     character(len=*), parameter :: RoutineName='INVERT_PARTIAL_MOMENT'
 
-    type(timing_handle) :: vnr_handle_8
+    type(timing_handle) :: handle_8
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_8, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_8, ModuleName//':'//RoutineName)
 
 
     x=rm*exp(p*log(sigma)**2+sqrt(2.0)*log(sigma)*erfinv(1.0-2.0*mup/m))
     invert_partial_moment=x
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_8, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_8, ModuleName//':'//RoutineName)
 
   end function invert_partial_moment
 
@@ -1143,11 +1143,11 @@ contains
 
     character(len=*), parameter :: RoutineName='INVERT_PARTIAL_MOMENT_APPROX'
 
-    type(timing_handle) :: vnr_handle_9
+    type(timing_handle) :: handle_9
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_9, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_9, ModuleName//':'//RoutineName)
 
     c=-0.1021 ! constant in approximation
     lsig=sqrt(2.0)*log(sigma)
@@ -1164,7 +1164,7 @@ contains
     end if
     invert_partial_moment_approx=x
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_9, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_9, ModuleName//':'//RoutineName)
 
   end function invert_partial_moment_approx
 
@@ -1202,11 +1202,11 @@ contains
     character(len=*), parameter :: &
     RoutineName='INVERT_PARTIAL_MOMENT_BETTERAPPROX'
 
-    type(timing_handle) :: vnr_handle_10
+    type(timing_handle) :: handle_10
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_10, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_10, ModuleName//':'//RoutineName)
 
     if (mup==0.0) then
       frac=epsilon(x)
@@ -1222,7 +1222,7 @@ contains
       invert_partial_moment_betterapprox=0.0
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_10, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_10, ModuleName//':'//RoutineName)
 
   end function invert_partial_moment_betterapprox
 
@@ -1243,11 +1243,11 @@ contains
     character(len=*), parameter :: RoutineName='NORMAL_QUANTILE'
 
 
-    type(timing_handle) :: vnr_handle_11
+    type(timing_handle) :: handle_11
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_11, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_11, ModuleName//':'//RoutineName)
 
     c0=2.515517
     c1=0.802853
@@ -1270,7 +1270,7 @@ contains
     end if
     normal_quantile=x
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_11, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_11, ModuleName//':'//RoutineName)
 
   end function normal_quantile
 

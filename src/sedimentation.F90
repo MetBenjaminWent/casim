@@ -50,15 +50,15 @@ contains
     character(len=*), parameter :: RoutineName='INITIALISE_SEDR'
 
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     allocate(flux_n1(nz), flux_n2(nz), flux_n3(nz), Grho(nz))
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine initialise_sedr
 
@@ -70,15 +70,15 @@ contains
 
     character(len=*), parameter :: RoutineName='FINALISE_SEDR'
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     deallocate(flux_n1, flux_n2, flux_n3, Grho)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end subroutine finalise_sedr
 
@@ -126,11 +126,11 @@ contains
     logical :: l_da_local  ! local tranfer of l_doaerosol
     ! If this is used, you can't trust the results.
 
-    type(timing_handle) :: vnr_handle_3
+    type(timing_handle) :: handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_3, ModuleName//':'//RoutineName)
 
     l_da_local=.false.
     if (present(l_doaerosol)) l_da_local=l_doaerosol
@@ -511,7 +511,7 @@ contains
       !if (params%l_3m) procs(params%i_3m, iproc%id)%column_data(k)=dm3
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
 
   end subroutine sedr
 
@@ -583,11 +583,11 @@ logical :: l_da_local  ! local tranfer of l_doaerosol
 logical :: l_sedim_generic
 ! If this is used, you can't trust the results.
 
-    type(timing_handle) :: vnr_handle_4
+    type(timing_handle) :: handle_4
 !--------------------------------------------------------------------------
 ! End of header, no more declarations beyond here
 !--------------------------------------------------------------------------
-IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL start_timing(handle_4, ModuleName//':'//RoutineName)
 
 if (present(l_doaerosol)) then
   l_da_local=l_doaerosol
@@ -1107,7 +1107,7 @@ do k=nz-1, 1, -1
 
 end do
 
-IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL stop_timing(handle_4, ModuleName//':'//RoutineName)
 
 end subroutine sedr_1M_2M
 

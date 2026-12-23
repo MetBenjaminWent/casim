@@ -175,13 +175,13 @@ REAL, PARAMETER :: smallnum = 2.2e-14
                         ! Small value used in if tests
 LOGICAL :: l_psd_global
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
 CHARACTER(LEN=*), PARAMETER :: RoutineName='CASIM_MOMENTS'
 
 
 ! Start the subroutine
 
-IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 one_over_ai = 1.0 / params%c_x
 bi = params%d_x
 
@@ -342,7 +342,7 @@ ELSE
 END IF  ! l_psd_global
 
 
-IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 RETURN
 END SUBROUTINE casim_moments
 !#endif

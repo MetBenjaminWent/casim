@@ -101,11 +101,11 @@ contains
 
     integer :: iproc, iq, ixy
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     do ixy=1, nxy_inner
      do iproc=1, nprocs
@@ -121,7 +121,7 @@ contains
 
     !  call zero_procs(procs)
 
-     IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+     IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
    end subroutine allocate_procs
 
@@ -139,11 +139,11 @@ contains
     integer :: iproc, nproc, iq, i
     integer :: lb1, lb2, ub1, ub2
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     lb1=lbound(procs,1)
     ub1=ubound(procs,1)
@@ -165,7 +165,7 @@ contains
           end do
        end do
     endif
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end subroutine zero_procs
  
@@ -183,11 +183,11 @@ contains
 
     integer :: iproc, iq, ixy
 
-    type(timing_handle) :: vnr_handle_3
+    type(timing_handle) :: handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_3, ModuleName//':'//RoutineName)
 
     do ixy=1, nxy_inner
     do iproc=lbound(procs,2), ubound(procs,2)
@@ -197,7 +197,7 @@ contains
       end do
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
 
   end subroutine deallocate_procs
 end module process_routines

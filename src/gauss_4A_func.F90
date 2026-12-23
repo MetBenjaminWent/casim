@@ -37,11 +37,11 @@ contains
     ! Local variables
     character(len=*), parameter :: RoutineName='GAUSSFUNCLOOKUP'
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     if ( present(a) .and. present(b)) then
       gauss_value=gauss_casim_func(a,b)
@@ -50,7 +50,7 @@ contains
       gauss_value=gaussfunc_save(iq)
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine gaussfunclookup
 
@@ -70,11 +70,11 @@ contains
 
     character(len=*), parameter :: RoutineName='GAUSSFUNCLOOKUP_2D'
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     ibin=int((a/max_mu)*(nbins_a-1))+1
     if (.not. l_save_2D(ibin,iq)) then
@@ -85,7 +85,7 @@ contains
       gauss_value=gaussfunc_save_2d(ibin,iq)
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end subroutine gaussfunclookup_2d
 
@@ -106,11 +106,11 @@ contains
 
     character(len=*), parameter :: RoutineName='GAUSS_CASIM_FUNC'
 
-    type(timing_handle) :: vnr_handle_3
+    type(timing_handle) :: handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_3, ModuleName//':'//RoutineName)
 
     gauss_sum=0.0
     t1=0.5*dt
@@ -124,7 +124,7 @@ contains
     end do Gaus_t1
     Gauss_casim_Func=gauss_sum*dt*dt
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
 
   end function Gauss_casim_Func
 end module gauss_casim_micro

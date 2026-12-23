@@ -42,11 +42,11 @@ contains
 !   real(wp) :: GfuncL
     real(wp) :: k1, k2, k3
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     k3=p2-p1
     k1=(p3-p2)/k3
@@ -59,7 +59,7 @@ contains
 
     Gfunc=GammaFunc(1.0+mu+p1)**k1*GammaFunc(1.0+mu+p2)**k2*GammaFunc(1.0+mu+p3)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end function Gfunc
 
@@ -76,11 +76,11 @@ contains
     real(wp) :: Hfunc
     real(wp) :: k1, k2, k3
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     k3=p2-p1
     k1=(p3-p2)/k3
@@ -88,7 +88,7 @@ contains
 
     Hfunc=exp(k1*log(m1)+k2*log(m2)+log(m3))
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end function Hfunc
 
@@ -105,11 +105,11 @@ contains
 
     integer :: i, lb, ub
 
-    type(timing_handle) :: vnr_handle_3
+    type(timing_handle) :: handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_3, ModuleName//':'//RoutineName)
 
     lb=lbound(ind,1)
     ub=ubound(ind,1)
@@ -119,7 +119,7 @@ contains
       val(i)=Gfunc(ind(i), p1, p2, p3)
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
 
   end subroutine set_mu_lookup
 
@@ -139,11 +139,11 @@ contains
 
     real(wp) :: m1, m2, p1, p2, p3
 
-    type(timing_handle) :: vnr_handle_4
+    type(timing_handle) :: handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_4, ModuleName//':'//RoutineName)
 
     m1=mass/params%c_x
     ! p1=params%p1
@@ -177,7 +177,7 @@ contains
       call throw_mphys_error(bad_values, ModuleName//':'//RoutineName, std_msg)
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_4, ModuleName//':'//RoutineName)
 
   end subroutine get_slope_generic
 
@@ -205,11 +205,11 @@ contains
 
     integer  :: points
 
-    type(timing_handle) :: vnr_handle_5
+    type(timing_handle) :: handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_5, ModuleName//':'//RoutineName)
 
     m1=mass/params%c_x
     p1=params%p1
@@ -298,7 +298,7 @@ contains
       call throw_mphys_error(bad_values, ModuleName//':'//RoutineName, std_msg)
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_5, ModuleName//':'//RoutineName)
 
   end subroutine get_slope_generic_kf
 
@@ -320,11 +320,11 @@ contains
     integer  :: i
     real(wp) :: k1, k2, pos
 
-    type(timing_handle) :: vnr_handle_6
+    type(timing_handle) :: handle_6
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_6, ModuleName//':'//RoutineName)
 
     if (present(mu_g_o) .and. present(mu_i_o)) then
       muG=mu_g_o
@@ -356,7 +356,7 @@ contains
       end if
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_6, ModuleName//':'//RoutineName)
 
   end subroutine get_mu
 
@@ -378,11 +378,11 @@ contains
     real(wp) :: p, m
     real(wp) :: l2
 
-    type(timing_handle) :: vnr_handle_7
+    type(timing_handle) :: handle_7
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_7, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_7, ModuleName//':'//RoutineName)
 
     !    l2 = 1./(p2-p3)
     !
@@ -399,7 +399,7 @@ contains
 
     n0=lam**(p)*m*GammaFunc(1.0+mu)/GammaFunc(1.0+mu+p)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_7, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_7, ModuleName//':'//RoutineName)
 
   end subroutine get_lam_n0_3M
 
@@ -420,11 +420,11 @@ contains
 
     real(wp) :: p, m
 
-    type(timing_handle) :: vnr_handle_8
+    type(timing_handle) :: handle_8
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_8, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_8, ModuleName//':'//RoutineName)
     
     if (l_kfsm .and. id == 3) then 
        ! field formulation of ice psd, p2 can vary, so need to calc the gamma and inverse  
@@ -444,7 +444,7 @@ contains
        n0=lam**(params%p2)*m2*params%gam_1_mu/params%gam_1_mu_p2
     endif
  
-    IF (lprof_casim) CALL stop_timing(vnr_handle_8, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_8, ModuleName//':'//RoutineName)
 
   end subroutine get_lam_n0_2M
 
@@ -461,11 +461,11 @@ contains
     real(wp), intent(in) :: m1, n0 
     real(wp), intent(out) :: lam
 
-    type(timing_handle) :: vnr_handle_9
+    type(timing_handle) :: handle_9
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_9, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_9, ModuleName//':'//RoutineName)
 
     !
     ! Fixing Nx is equivalent to having n0=na*lam**(1+mu)
@@ -477,7 +477,7 @@ contains
 
     lam = (n0*params%gam_1_mu_p1/params%gam_1_mu*m1**(-1.0))**(params%inv_p1)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_9, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_9, ModuleName//':'//RoutineName)
 
   end subroutine get_lam_n0_1M
 
@@ -496,11 +496,11 @@ contains
     integer, intent(in) :: id
     real(wp) :: na, nb
 
-    type(timing_handle) :: vnr_handle_10
+    type(timing_handle) :: handle_10
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_10, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_10, ModuleName//':'//RoutineName)
 
     !
     ! Fixing Nx is equivalent to having n0=na*lam**(1+mu)
@@ -527,7 +527,7 @@ contains
       lam = (n0*params%gam_1_mu_p1/params%gam_1_mu*m1**(-1.0))**(params%inv_p1)
     end if ! id / l_kfsm
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_10, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_10, ModuleName//':'//RoutineName)
 
   end subroutine get_lam_n0_1M_KF
 
@@ -544,15 +544,15 @@ contains
     real(wp), intent(in) :: p
     real(wp), intent(out) :: n0
 
-    type(timing_handle) :: vnr_handle_11
+    type(timing_handle) :: handle_11
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_11, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_11, ModuleName//':'//RoutineName)
 
     n0=m/(GammaFunc(1+mu+p)*lam**(-p)/GammaFunc(1+mu))
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_11, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_11, ModuleName//':'//RoutineName)
 
   end subroutine get_n0
 
@@ -567,15 +567,15 @@ contains
     real(wp), intent(in) :: n0, lam, mu, p
     real(wp) :: moment
 
-    type(timing_handle) :: vnr_handle_12
+    type(timing_handle) :: handle_12
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_12, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_12, ModuleName//':'//RoutineName)
 
     moment=n0*GammaFunc(1+mu+p)*lam**(-p)/GammaFunc(1+mu)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_12, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_12, ModuleName//':'//RoutineName)
 
   end function moment
 end module lookup

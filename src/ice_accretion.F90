@@ -97,11 +97,11 @@ integer :: Zi_2m ! index for number of hydrometeor
 
 character(len=*), parameter :: RoutineName='IACC'
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
 !--------------------------------------------------------------------------
 ! End of header, no more declarations beyond here
 !--------------------------------------------------------------------------
-IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
 ! Initialise increments
 dmass_X = 0.0_wp
@@ -455,7 +455,7 @@ do k = 1, nz
   end if
 enddo
 
-IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
 end subroutine iacc
 end module ice_accretion

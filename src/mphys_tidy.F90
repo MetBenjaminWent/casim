@@ -49,11 +49,11 @@ contains
 
     character(len=*), parameter :: RoutineName='INITIALISE_MPHYSTIDY'
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     allocate(thresh(lbound(thresh_tidy,1):ubound(thresh_tidy,1)), qin_thresh(lbound(thresh_tidy,1):ubound(thresh_tidy,1)))
 
@@ -66,7 +66,7 @@ contains
     current_qin_l_negonly=.true.
     call recompute_qin_constants(.true.)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine initialise_mphystidy
 
@@ -80,18 +80,18 @@ contains
 
     logical, intent(in) :: l_negonly
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     qin_thresh=thresh_tidy
     if (l_negonly) then
       qin_thresh=0.0*qin_thresh
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end subroutine recompute_qin_constants
 
@@ -105,11 +105,11 @@ contains
 
     logical, intent(in) :: l_negonly
 
-    type(timing_handle) :: vnr_handle_3
+    type(timing_handle) :: handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_3, ModuleName//':'//RoutineName)
 
     if (l_negonly) then
       thresh=0.0
@@ -117,7 +117,7 @@ contains
       thresh=thresh_tidy
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
 
   end subroutine recompute_constants
 
@@ -129,18 +129,18 @@ contains
 
     character(len=*), parameter :: RoutineName='FINALISE_MPHYSTIDY'
 
-    type(timing_handle) :: vnr_handle_4
+    type(timing_handle) :: handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_4, ModuleName//':'//RoutineName)
 
     if (l_process) then
       deallocate(athresh)
     end if
     deallocate(thresh, qin_thresh)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_4, ModuleName//':'//RoutineName)
 
   end subroutine finalise_mphystidy
 
@@ -182,11 +182,11 @@ contains
 
     integer :: iq, k
 
-    type(timing_handle) :: vnr_handle_5
+    type(timing_handle) :: handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_5, ModuleName//':'//RoutineName)
 
     l_qsig(0)=.false.
     l_qsneg(0)=.false.
@@ -612,7 +612,7 @@ contains
     end if
     enddo
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_5, ModuleName//':'//RoutineName)
 
   end subroutine qtidy
 
@@ -633,11 +633,11 @@ contains
     logical :: qg_reset, ng_reset, m3g_reset
     integer :: k
 
-    type(timing_handle) :: vnr_handle_6
+    type(timing_handle) :: handle_6
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_6, ModuleName//':'//RoutineName)
 
     if (present(l_negonly)) then
       if (l_negonly .neqv. current_qin_l_negonly) then
@@ -777,7 +777,7 @@ contains
 
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_6, ModuleName//':'//RoutineName)
 
   end subroutine tidy_qin
 
@@ -794,11 +794,11 @@ contains
 
     integer :: k
 
-    type(timing_handle) :: vnr_handle_7
+    type(timing_handle) :: handle_7
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_7, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_7, ModuleName//':'//RoutineName)
 
     do k=1, ubound(qfields,1)
       if ((qfields(k, i_ql)+qfields(k,i_qr) <=0.0 .and. aerofields(k,i_am4)>0.0) .or. aerofields(k,i_am4) < 0.0) then
@@ -845,7 +845,7 @@ contains
 
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_7, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_7, ModuleName//':'//RoutineName)
 
   end subroutine tidy_ain
 
@@ -888,11 +888,11 @@ contains
     integer :: i_1m, i_2m, i_3m
     logical :: l_rescaled
 
-    type(timing_handle) :: vnr_handle_8
+    type(timing_handle) :: handle_8
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_8, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_8, ModuleName//':'//RoutineName)
     
     do k=1,nz
     i_1m=params%i_1m
@@ -1144,7 +1144,7 @@ contains
     end if
     end do
   
-    IF (lprof_casim) CALL stop_timing(vnr_handle_8, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_8, ModuleName//':'//RoutineName)
 
   end subroutine ensure_positive
 
@@ -1169,11 +1169,11 @@ contains
     integer :: iq, iproc, id, k
     real(wp) :: ratio, delta_scalable
 
-    type(timing_handle) :: vnr_handle_9
+    type(timing_handle) :: handle_9
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_9, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_9, ModuleName//':'//RoutineName)
 
     do k=1,nz
       do iq=1, ntotala
@@ -1198,7 +1198,7 @@ contains
         end if
       end do
     end do
-    IF (lprof_casim) CALL stop_timing(vnr_handle_9, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_9, ModuleName//':'//RoutineName)
 
   end subroutine ensure_positive_aerosol
 
@@ -1228,11 +1228,11 @@ contains
     real(wp) :: delta_scalable, ratio, delta_sat
     real(wp) :: th, qis
 
-    type(timing_handle) :: vnr_handle_10
+    type(timing_handle) :: handle_10
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_10, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_10, ModuleName//':'//RoutineName)
 
     do k=1, nz
     if (l_Tcold(k)) then
@@ -1269,7 +1269,7 @@ contains
     end if
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_10, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_10, ModuleName//':'//RoutineName)
 
   end subroutine ensure_saturated
 

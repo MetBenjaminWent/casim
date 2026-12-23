@@ -62,7 +62,7 @@ REAL, INTENT(INOUT) :: dAccumSolNumber(k_start:k_end, i_start:i_end, j_start:j_e
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='INCLUDE_SHIP_SOURCE'
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
 
 REAL :: dttime, rspeed, theta, true_lat, true_lon
 
@@ -77,7 +77,7 @@ REAL :: dlat, dlon, dr3, boxsize, rrho
 !--------------------------------------------------------------------------
 ! End of header, no more declarations beyond here
 !--------------------------------------------------------------------------
-IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
 dttime = timestep * timestep_number
 
@@ -148,7 +148,7 @@ DO iship = 1, nships
 END DO ! iship
 
 
-IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
 END SUBROUTINE include_ship_source
 

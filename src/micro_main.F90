@@ -181,11 +181,11 @@ contains
 
     real(wp) :: beta_init
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
 
     l_warm_loc=l_warm ! Original setting
@@ -324,7 +324,7 @@ contains
     allocate(columns(nxy_inner))
 
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine initialise_micromain
 
@@ -336,11 +336,11 @@ contains
 
     character(len=*), parameter :: RoutineName='FINALISE_MICROMAIN'
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
 !    nxy_inner = 2
 
@@ -394,7 +394,7 @@ contains
     deallocate(columns)
 
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end subroutine finalise_micromain
 
@@ -507,11 +507,11 @@ contains
 
     INTEGER :: kc ! Casim Z-level
 
-    type(timing_handle) :: vnr_handle_3
+    type(timing_handle) :: handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_3, ModuleName//':'//RoutineName)
 
     if (casim_parent == parent_monc) casim_time = casim_time + dt
     ! (In the KiD model, casim_time is set to variable 'time')
@@ -859,7 +859,7 @@ contains
 !     call save_dg(sum(casdiags % SurfaceRainR(:, :))/nxny*3600.0, 'surface_precip_mmhr', i_dgtime)
 ! #endif
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
 
   end subroutine shipway_microphysics
 
@@ -970,11 +970,11 @@ contains
 
     character(len=*), parameter :: RoutineName='MICROPHYSICS_COMMON'
 
-    type(timing_handle) :: vnr_handle_4
+    type(timing_handle) :: handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_4, ModuleName//':'//RoutineName)
 
     ! Apply RP scheme
     if ( l_rp2_casim ) then
@@ -2468,7 +2468,7 @@ contains
 
     end do ! ixy_inner
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_4, ModuleName//':'//RoutineName)
 
   end subroutine microphysics_common
 
@@ -2488,11 +2488,11 @@ contains
 
     character(len=*), parameter :: RoutineName='UPDATE_Q'
 
-    type(timing_handle) :: vnr_handle_5
+    type(timing_handle) :: handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_5, ModuleName//':'//RoutineName)
 
     l_fix=.false.
     if (present(l_fixneg)) l_fix=l_fixneg
@@ -2534,7 +2534,7 @@ contains
        end do
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_5, ModuleName//':'//RoutineName)
 
   end subroutine update_q
 
@@ -2555,14 +2555,14 @@ contains
 
     character(len=*), parameter :: RoutineName='GATHER_PROCESS_DIAGNOSTICS'
 
-    type(timing_handle) :: vnr_handle_6
+    type(timing_handle) :: handle_6
     INTEGER :: kc ! Casim Z-level
     INTEGER :: k  ! Loop counter in z-direction
 
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_6, ModuleName//':'//RoutineName)
 
     ! Based on code from RGS: fill in process rates:
 
@@ -4299,7 +4299,7 @@ contains
 
     end if ! ncall
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_6, ModuleName//':'//RoutineName)
 
   end subroutine gather_process_diagnostics
 end module micro_main

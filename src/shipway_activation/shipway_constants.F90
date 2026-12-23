@@ -53,11 +53,11 @@ contains
 
     character(len=*), parameter :: RoutineName='DV_MEAN'
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     Dp_big=5.e-6
     Dp_low=min(0.207683*alpha_c**(-0.33048)*1e-6,Dp_big-1e-15)
@@ -66,7 +66,7 @@ contains
     B=(2.*Dv/alpha_c)*sqrt(2*pi*Mw/(Ru*T))
     Dv_mean=Dv*(delDp-B*log((Dp_big+B)/(Dp_low+B)))/delDp
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end function Dv_mean
        

@@ -45,11 +45,11 @@ contains
 
     integer, intent(in) :: kl_arg, ku_arg
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
 
     kl=kl_arg
@@ -69,7 +69,7 @@ contains
     allocate(TdegC(nz, nxy_inner))
     allocate(min_dz(nxy_inner))
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine initialise_passive_fields
 
@@ -94,11 +94,11 @@ contains
     real(wp), intent(in), target :: qfields(:,:,:)
     integer :: k, ixy_inner, ixy, jy, ix
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     dt=dt_in
 
@@ -138,7 +138,7 @@ contains
     end do ! ixy_inner
     !nullify(theta)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end subroutine set_passive_fields
 end module passive_fields

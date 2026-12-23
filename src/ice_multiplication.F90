@@ -69,11 +69,11 @@ contains
 
     character(len=*), parameter :: RoutineName='HALLET_MOSSOP'
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     ! Apply RP scheme
     if ( l_rp2_casim ) then
@@ -81,7 +81,7 @@ contains
     endif
 
     if (.not. ice_params%l_2m) then
-      IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+      IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
       return
     end if
     
@@ -169,7 +169,7 @@ contains
        end if
     enddo
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine hallet_mossop
 
@@ -203,14 +203,14 @@ contains
 
    character(len=*), parameter :: RoutineName='DROPLET_SHATTERING'
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
    !--------------------------------------------------------------------------
    ! End of header, no more declarations beyond here
    !--------------------------------------------------------------------------
-   IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+   IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
    if (.not. ice_params%l_2m) then
-     IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+     IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
      return
    end if
    
@@ -278,7 +278,7 @@ contains
       end if
    enddo
 
-   IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+   IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
  end subroutine droplet_shattering
 
@@ -310,14 +310,14 @@ contains
 
     character(len=*), parameter :: RoutineName='ICE_COLLISION'
 
-    type(timing_handle) :: vnr_handle_3
+    type(timing_handle) :: handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_3, ModuleName//':'//RoutineName)
 
     if (.not. ice_params%l_2m) then
-      IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+      IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
       return
     end if
     
@@ -385,7 +385,7 @@ contains
        end if
     enddo
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
 
   end subroutine ice_collision
 

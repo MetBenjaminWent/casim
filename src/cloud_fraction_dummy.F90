@@ -22,15 +22,15 @@ REAL(wp), INTENT(IN)  :: pressure, T_in, T_l, rhcrit_lev, qs, qv, cloud_mass, qf
 REAL(wp), INTENT(OUT) :: cloud_mass_new
 
 CHARACTER(LEN=*),   PARAMETER :: RoutineName='CLOUD_FRAC_CASIM_MPHYS'
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
 !--------------------------------------------------------------------------
 ! End of header, no more declarations beyond here
 !--------------------------------------------------------------------------
-IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
 cloud_mass_new = cloud_mass
 
-IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
 END SUBROUTINE cloud_frac_casim_mphys
 

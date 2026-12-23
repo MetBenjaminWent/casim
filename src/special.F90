@@ -49,11 +49,11 @@ contains
     integer :: nargs
     integer :: i
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     gammalookup_xmin=xmin
     gammalookup_xmax=xmax
@@ -70,7 +70,7 @@ contains
       arg=arg+dx
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine set_gammalookup
 
@@ -88,11 +88,11 @@ contains
     real(wp) :: xmin=1e-12, xmax=100.0, dx=.0001
     integer :: i_minus
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     if (.not. l_gammalookup_set) then
       call set_gammalookup(xmin, xmax, dx)
@@ -102,7 +102,7 @@ contains
     i_minus=int((x - gammalookup_xmin)/gammalookup_dx)+1
     gammalookup=0.5*(gammalookup_val(i_minus)+gammalookup_val(i_minus+1))
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end function gammalookup
 
@@ -122,11 +122,11 @@ contains
 
     real(wp) :: f,g,z
 
-    type(timing_handle) :: vnr_handle_3
+    type(timing_handle) :: handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_3, ModuleName//':'//RoutineName)
 
     f=huge(x)
     g=1
@@ -146,7 +146,7 @@ contains
     end if
     gammafunc1=f
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
 
   end function gammafunc1
 
@@ -164,11 +164,11 @@ contains
     real(wp) :: erfg, f, z
     integer :: j, cc
 
-    type(timing_handle) :: vnr_handle_4
+    type(timing_handle) :: handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_4, ModuleName//':'//RoutineName)
 
     z=x
     cc=c
@@ -198,7 +198,7 @@ contains
     f=f*((1-c)*abs(z)/z +c)
     erfg=f
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_4, ModuleName//':'//RoutineName)
 
   end function erfg
 
@@ -214,15 +214,15 @@ contains
     integer, parameter :: c=1
     real(wp) :: casim_erfc
 
-    type(timing_handle) :: vnr_handle_5
+    type(timing_handle) :: handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_5, ModuleName//':'//RoutineName)
 
     casim_erfc=erfg(x,c)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_5, ModuleName//':'//RoutineName)
 
   end function casim_erfc
 
@@ -240,17 +240,17 @@ contains
     real(wp), intent(in) :: x
     real(wp) :: erfinv1
 
-    type(timing_handle) :: vnr_handle_6
+    type(timing_handle) :: handle_6
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_6, ModuleName//':'//RoutineName)
 
     erfinv1=.5*sqrt(pi)*(x+pi/12.0*x*x*x+7.0/480.0*pi*pi*x**5 &
          +127.0/40320*pi**3*x**7+4369.0/5806080*pi**4*x**9 &
          +34807.0/182476800.0*pi**5*x**11)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_6, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_6, ModuleName//':'//RoutineName)
 
   end function erfinv1
 
@@ -270,11 +270,11 @@ contains
 
     real(wp) :: work, work_old, diff, erfx, erfx_old
 
-    type(timing_handle) :: vnr_handle_7
+    type(timing_handle) :: handle_7
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_7, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_7, ModuleName//':'//RoutineName)
 
     diff=9999.0
     work_old=.2
@@ -289,7 +289,7 @@ contains
 
     erfinv2=work
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_7, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_7, ModuleName//':'//RoutineName)
 
   end function erfinv2
 
@@ -310,11 +310,11 @@ contains
 
     real(wp) :: work, diff, erfx, derfx, tolval
 
-    type(timing_handle) :: vnr_handle_8
+    type(timing_handle) :: handle_8
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_8, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_8, ModuleName//':'//RoutineName)
 
     tolval=1e-3
     if (present(tol)) tolval=tol
@@ -339,7 +339,7 @@ contains
     end if
     erfinv3=work
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_8, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_8, ModuleName//':'//RoutineName)
 
   end function erfinv3
 

@@ -30,11 +30,11 @@ contains
     integer :: k
     logical :: l_temp
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     do k=ubound(precondition,1)-1, 1, -1
       ! Do we have any existing hydrometeor mass?
@@ -63,7 +63,7 @@ contains
       precondition(k,ixy_inner)=l_temp
     end do
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine preconditioner
 end module Preconditioning

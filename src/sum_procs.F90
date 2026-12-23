@@ -44,11 +44,11 @@ contains
     integer :: k, iq, iproc, i
     integer :: nproc
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     !allocate(tend_temp(lbound(tend,1):ubound(tend,1), lbound(tend,2):ubound(tend,2)))
     aerosol_tend_temp=ZERO_REAL_WP
@@ -73,7 +73,7 @@ contains
     tend=tend+aerosol_tend_temp
     !deallocate(tend_temp)
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine sum_aprocs
 
@@ -107,11 +107,11 @@ contains
     logical :: do_update ! update the tendency
 !   integer :: third_type
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     do_thermal=.false.
     if (present(l_thermalexchange)) do_thermal=l_thermalexchange
@@ -252,7 +252,7 @@ contains
       tend = tend+tend_temp
     endif
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end subroutine sum_procs
 end module sum_process

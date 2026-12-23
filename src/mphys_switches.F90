@@ -547,11 +547,11 @@ contains
     logical :: l_on
     real :: k1,k2,k3
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     if (.not. mphys_is_set) then
 
@@ -1034,7 +1034,7 @@ contains
       mphys_is_set=.true.
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine set_mphys_switches
 
@@ -1052,17 +1052,17 @@ contains
     character(10), intent(inout) :: names(:)
     character(*), intent(in) :: p_name
 
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
     i=iq+1
     iq=i
     names(iq)=adjustr(trim(p_name))
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 
   end subroutine allocq
 
@@ -1079,11 +1079,11 @@ contains
     character(*), intent(in) :: p_name
     logical, optional, intent(in) :: l_onoff
 
-    type(timing_handle) :: vnr_handle_3
+    type(timing_handle) :: handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_3, ModuleName//':'//RoutineName)
 
     iproc=iproc+1
     idgproc=idgproc+1
@@ -1096,7 +1096,7 @@ contains
       proc%on=.true.
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_3, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_3, ModuleName//':'//RoutineName)
 
   end subroutine allocp
 
@@ -1122,11 +1122,11 @@ contains
 
     integer :: is_ccn, is_in, nin, nccn
 
-    type(timing_handle) :: vnr_handle_4
+    type(timing_handle) :: handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_4, ModuleName//':'//RoutineName)
 
     is_ccn=0
     is_in=0
@@ -1163,7 +1163,7 @@ contains
       aero_index%nin=nin
     end if
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_4, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_4, ModuleName//':'//RoutineName)
 
   end subroutine alloca
 
@@ -1177,11 +1177,11 @@ contains
 
     character(len=*), parameter :: RoutineName='DERIVE_LOGICALS'
 
-    type(timing_handle) :: vnr_handle_5
+    type(timing_handle) :: handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_5, ModuleName//':'//RoutineName)
 
     if (l_kfsm) then
       ! Kalli's single moment scheme in use, so we need to switch off
@@ -1358,7 +1358,7 @@ contains
     if (.not. (pswitch%l_praut .or. pswitch%l_pracw)) l_pos5=.false.
     if (.not. (pswitch%l_prevp)) l_pos6=.false.
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_5, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_5, ModuleName//':'//RoutineName)
 
   end subroutine derive_logicals
 end module mphys_switches

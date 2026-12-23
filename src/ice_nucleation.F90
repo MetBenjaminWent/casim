@@ -89,11 +89,11 @@ contains
     character(len=*), parameter :: RoutineName='INUC'
 
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
     
     do k = 1, nz
       if (l_Tcold(k)) then
@@ -405,7 +405,7 @@ contains
        end if ! l_Tcold
     enddo  ! k loop
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine inuc
 end module ice_nucleation

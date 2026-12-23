@@ -62,10 +62,10 @@ USE mphys_parameters, ONLY: cloud_params, rain_params, graupel_params
 REAL(wp), PARAMETER :: s_ice_density = 900.0 ! [kg m-3]
 
 ! Declarations for Dr Hook:
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
 CHARACTER(LEN=*), PARAMETER :: RoutineName='SETUP_REFLEC_CONSTANTS'
 
-IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
 kclw   = kliq / 0.93 * (6.0 / pi / cloud_params%density)**2
 krain  = kliq / 0.93 * (6.0 / pi / rain_params%density)**2
@@ -73,7 +73,7 @@ kgraup = kice / 0.93 * (6.0 / pi / graupel_params%density)**2
 kice_a = kice / 0.93 * (6.0 / pi / s_ice_density)**2
 kice_c = kice / 0.93 * (6.0 / pi / s_ice_density)**2
 
-IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
 END SUBROUTINE setup_reflec_constants
 
@@ -155,12 +155,12 @@ REAL(wp) :: ze_tot(points) ! Total linear reflectivity [mm6 m-3]
 REAL(wp) :: arg3, arg2     ! arguments for gamma-function
 
 ! Declarations for Dr Hook:
-    type(timing_handle) :: vnr_handle_2
+    type(timing_handle) :: handle_2
 CHARACTER(LEN=*), PARAMETER :: RoutineName='CASIM_REFLEC'
 
 !==============================================================================
 ! Start of calculations
-IF (lprof_casim) CALL start_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL start_timing(handle_2, ModuleName//':'//RoutineName)
 
 ! Apply RP scheme
 IF ( l_rp2_casim ) THEN
@@ -287,7 +287,7 @@ DO i = 1,points
 
 END DO
 
-IF (lprof_casim) CALL stop_timing(vnr_handle_2, ModuleName//':'//RoutineName)
+IF (lprof_casim) CALL stop_timing(handle_2, ModuleName//':'//RoutineName)
 RETURN
 END SUBROUTINE casim_reflec
 END MODULE casim_reflec_mod

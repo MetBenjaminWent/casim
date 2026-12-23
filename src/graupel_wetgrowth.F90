@@ -62,11 +62,11 @@ contains
 
     character(len=*), parameter :: RoutineName='WETGROWTH'
 
-    type(timing_handle) :: vnr_handle_1
+    type(timing_handle) :: handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
-    IF (lprof_casim) CALL start_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL start_timing(handle_1, ModuleName//':'//RoutineName)
 
     do k = 1, nz
        if (.not. l_sigevap(k) .and. l_Tcold(k)) then 
@@ -171,7 +171,7 @@ contains
        endif
     enddo
 
-    IF (lprof_casim) CALL stop_timing(vnr_handle_1, ModuleName//':'//RoutineName)
+    IF (lprof_casim) CALL stop_timing(handle_1, ModuleName//':'//RoutineName)
 
   end subroutine wetgrowth
 end module graupel_wetgrowth
